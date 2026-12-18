@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="claude:search" content="Hidup Penempatan: game pilihan bergaya komik tentang karier pegawai pajak dari hari pengumuman penempatan sampai pensiun. Banyak plot twist, tokoh kocak, belasan ending.">
+<title>Hidup Penempatan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1d16;--bg1:#ffd23f;--bg2:#ff7a59}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);user-select:none;touch-action:manipulation;overflow-x:hidden}
+body{background:var(--bg1);transition:background .6s}
+#app{min-height:100%;position:relative;padding:8px 10px 28px;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35) 0 2px,transparent 3px) 0 0/16px 16px,linear-gradient(170deg,var(--bg1),var(--bg2));display:flex;flex-direction:column;align-items:center;transition:background .6s}
+#app.shake{animation:shk .5s}
+@keyframes shk{20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-1px)}}
+#top{width:100%;max-width:470px;position:sticky;top:0;z-index:6;padding:2px 0 6px}
+#stats{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.mt{display:flex;align-items:center;gap:3px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:1px 6px 1px 5px;font-weight:800;font-size:12.5px;box-shadow:2px 2px 0 var(--ink)}
+.mt i{display:block;width:30px;height:7px;background:#e9e1cf;border-radius:4px;border:1.5px solid var(--ink);overflow:hidden}
+.mt i u{display:block;height:100%;background:var(--c);transition:width .5s}
+.mt.up{animation:pop .6s;background:#cdf7cf}.mt.dn{animation:shk .5s;background:#ffd0cb}
+@keyframes pop{40%{transform:scale(1.3) rotate(-3deg)}}
+#road{display:flex;align-items:center;gap:0;margin:7px 4px 0}
+#road span{flex:1;height:5px;background:rgba(43,29,22,.25);position:relative}
+#road span.on{background:var(--ink)}
+#road b{width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);background:#fff;flex:0 0 auto}
+#road b.on{background:#ff4d4d;transform:scale(1.3)}
+#jab{text-align:center;font-weight:800;font-size:13px;margin-top:4px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#main{width:100%;max-width:470px;flex:1;margin-top:4px}
+.panel{background:#fff8e1;border:4px solid var(--ink);border-radius:18px 24px 16px 26px;box-shadow:7px 7px 0 var(--ink);padding:14px;position:relative;animation:slam .35s;overflow:hidden}
+@keyframes slam{from{transform:scale(1.12) rotate(-2deg);opacity:0}}
+.panel:nth-child(odd){transform:rotate(-.4deg)}
+.back{position:absolute;right:-12px;top:-8px;font-size:120px;opacity:.13;transform:rotate(12deg);pointer-events:none}
+.tag{display:inline-block;background:var(--ink);color:#ffd23f;border-radius:6px;padding:0 9px;font:400 17px 'Bangers',cursive;letter-spacing:1px;transform:rotate(-2deg)}
+.scene{display:flex;align-items:flex-end;gap:6px;margin:6px 0 2px;position:relative}
+.pt{flex:0 0 auto;width:88px;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(4px 5px 0 rgba(43,29,22,.35));animation:wob 3s ease-in-out infinite}
+.pt.big{width:128px}
+.pt.sm{width:60px}
+@keyframes wob{50%{transform:rotate(2.2deg) translateY(-3px)}}
+.pt svg{width:100%;display:block}
+.bub{flex:1;background:#fff;border:3px solid var(--ink);border-radius:20px 20px 20px 6px;padding:8px 12px;font-weight:700;font-size:15px;line-height:1.2;position:relative;margin-bottom:26px;animation:slam .3s}
+.bub small{display:block;font:400 14px 'Bangers';letter-spacing:.5px;opacity:.6}
+.cap{background:#ffd23f;border:3px solid var(--ink);padding:8px 11px;font-weight:700;font-size:15.5px;line-height:1.25;margin:8px 0;transform:rotate(.3deg);box-shadow:3px 3px 0 var(--ink)}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:9px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:9px 11px;font:800 15px 'Baloo 2';color:var(--ink);cursor:pointer;transform:rotate(var(--r,0deg));animation:slam .35s backwards;animation-delay:var(--d,0s)}
+.opt b{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--c);border:3px solid var(--ink);display:grid;place-items:center;font:400 17px 'Bangers';color:#fff;text-shadow:1px 1px 0 var(--ink)}
+.opt:active,.go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.go{display:block;width:100%;margin-top:12px;border:3px solid var(--ink);border-radius:14px;padding:10px;font:400 24px 'Bangers';letter-spacing:1.5px;background:#ff4d4d;color:#fff;text-shadow:2px 2px 0 var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.go.y{background:#ffd23f;color:var(--ink);text-shadow:none}.go.b{background:#35a7ff}
+.stamp{display:inline-block;font:400 40px 'Bangers';letter-spacing:2px;color:var(--c,#d22);border:5px solid var(--c,#d22);padding:0 14px;border-radius:10px;transform:rotate(-7deg);animation:stp .5s backwards;background:rgba(255,255,255,.7)}
+@keyframes stp{0%{transform:scale(3) rotate(-30deg);opacity:0}70%{transform:scale(.9) rotate(-5deg)}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips span{border:3px solid var(--ink);border-radius:10px;padding:0 9px;font-weight:800;font-size:14px;animation:slam .4s backwards}
+.chips .p{background:#a6f0a8}.chips .n{background:#ff9d92}
+.q{font-weight:700;text-align:center;margin:8px 0;opacity:.85}
+.h1{font:400 40px/0.95 'Bangers';letter-spacing:2px;text-align:center;color:#ff4d4d;text-shadow:3px 3px 0 var(--ink);margin:2px 0;-webkit-text-stroke:1px var(--ink)}
+.cast{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin:4px 0}
+.cast .pt{width:72px;cursor:pointer;animation-delay:var(--d)}
+.cast .pt.on{filter:drop-shadow(3px 0 0 #ff4d4d) drop-shadow(-3px 0 0 #ff4d4d) drop-shadow(0 3px 0 #ff4d4d) drop-shadow(0 -3px 0 #ff4d4d)}
+input{width:100%;font:800 17px 'Baloo 2';border:3px solid var(--ink);border-radius:12px;padding:7px 10px;margin:5px 0;background:#fff}
+.bio{font-weight:700;font-size:13.5px;text-align:center;margin:2px 0 6px}
+.tl{font-size:12.5px;line-height:1.3;max-height:170px;overflow:auto;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:5px 9px;margin:8px 0}
+.tl div{padding:2px 0;border-bottom:1px dashed #c9bfa5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.grid2 div{background:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:3px 8px;font-size:12.5px;font-weight:800}
+.ec{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 9px;margin-top:7px;font-size:13px;line-height:1.2}
+.ec.no{background:#e9e1cf;opacity:.7}
+#fx{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;pointer-events:none;background:#d1161f}
+#fx div{font:400 64px/0.9 'Bangers';color:#fff;text-align:center;text-shadow:5px 5px 0 var(--ink);transform:rotate(-6deg);letter-spacing:3px;-webkit-text-stroke:2px var(--ink)}
+#fx.on{display:flex;animation:fl .22s 6}
+@keyframes fl{50%{background:#111}}
+.rays{position:absolute;left:50%;top:50%;width:600px;height:600px;margin:-300px;background:repeating-conic-gradient(rgba(255,210,63,.55) 0 8deg,transparent 8deg 16deg);animation:rot 12s linear infinite;pointer-events:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:40;pointer-events:none}
+.rare{display:inline-block;background:#ff4d4d;color:#fff;border:3px solid var(--ink);border-radius:8px;padding:0 8px;font:400 17px 'Bangers';transform:rotate(3deg)}
+</style></head><body>
+<div id="app"><div id="top" style="display:none"><div id="stats"></div><div id="jab"></div><div id="road"></div></div><div id="main"></div></div>
+<div id="fx"><div>PLOT<br>TWIST!</div></div>
+<script>
+const Life=(function(){
+let rnd=Math.random;const setRng=f=>{rnd=f};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const CH=[
+{n:'Hari Pengumuman',age:25,q:'Jam 4 sore, bukan jam 2 seperti janji panitia.'},
+{n:'Tahun Pertama',age:26,q:'Di kantor, jam 5 sore itu cuma usulan.'},
+{n:'Kos, Cinta, Cicilan',age:29,q:'Gaji naik sedikit. Tagihan naik lebih pandai.'},
+{n:'Meja Bertambah Besar',age:33,q:'Makin tinggi kursimu, makin sepi yang jujur sama kamu.'},
+{n:'Tawaran Tanpa Harga',age:38,q:'Yang gratis biasanya bayar belakangan.'},
+{n:'Badai',age:43,q:'Tidak ada yang tahu kapan. Semua tahu pasti datang.'},
+{n:'Puncak, Katanya',age:49,q:'Dari atas kelihatan jauh. Termasuk kelihatan siapa yang menunggumu jatuh.'},
+{n:'Hitungan Mundur',age:56,q:'Tinggal sedikit lagi. Sedikit itu ternyata panjang.'}];
+const STORY=['Umurmu 25 tahun, baru lulus kuliah D3. Toga masih di plastik, ijazah belum sempat dibingkai, dan semua orang bilang "Selamat". Kamu belum tahu kantor mana yang menantimu. Yang kamu tahu: dunia baru dimulai, lengkap dengan rendang dari Mama.',
+'Kantor pertamamu ramai, bau kertas, dan antreannya tidak pernah habis. Kamu belajar bahwa "tugas pokok" bisa berarti apa saja, dari melayani loket sampai mengusir kambing.',
+'Usia bertambah, urusan bertambah. Ada cinta, ada utang, ada tawaran yang terdengar terlalu manis. Persahabatan mulai diuji oleh uang, dan tembok kos tidak lagi cukup untuk bersembunyi.',
+'Namamu mulai dikenal. Itu baik sekaligus buruk. Atasan mulai menaruh harapan, sebagian rekan menaruh curiga. Setiap tanda tangan terasa lebih berat daripada pulpennya.',
+'Godaan datang bukan dengan wajah jahat, tapi dengan makan malam enak dan senyum ramah. Di sisi lain ada anak kecil dengan boneka, dan WP yang berterima kasih. Kamu belum tahu mana yang lebih berat.',
+'Badai datang berlapis: kantor, keluarga, dan tubuhmu sendiri. Kamu belajar bahwa kuat bukan berarti tidak pernah jatuh, melainkan tahu siapa yang akan menarikmu berdiri.',
+'Dari atas semuanya tampak kecil, termasuk masalah yang dulu membuatmu begadang. Tapi di atas angin lebih kencang, dan telepon dari orang yang menginginkan sesuatu makin sering.',
+'Rambut mulai putih. Orang yang dulu kamu bimbing kini membimbingmu menuruni tangga. Kamu menoleh ke belakang: ada rendang, ayam, banjir, dan teman yang tak tergantikan. Ending ditentukan jejakmu.'];
+CH.forEach((c,i)=>c.s=STORY[i]);
+const JABV=[['Pelaksana','Pelaksana Seksi Pelayanan','Pelaksana Seksi PDI','Pelaksana Subbagian Umum','Pelaksana Seksi Penagihan'],
+['Account Representative','Penyuluh Pajak','Penelaah Keberatan','Juru Sita Pajak Negara','Account Representative'],
+['Kepala Seksi Pelayanan','Kepala Seksi Pengawasan II','Kepala Seksi Penagihan','Kepala Seksi Ekstensifikasi dan Penyuluhan','Kepala Subbagian Umum dan Kepatuhan Internal','Kepala Seksi Pemeriksaan'],
+['Kepala KPP Pratama','Kepala KPP Madya','Kepala Subdirektorat di Kantor Pusat','Kepala Bidang P2Humas Kanwil','Kepala Bidang Pemeriksaan, Penagihan, Intelijen dan Penyidikan'],
+['Kepala Kanwil DJP','Kepala KPP Wajib Pajak Besar','Kepala Kanwil DJP'],
+['Direktur Intelijen dan Penyidikan','Direktur Peraturan Perpajakan I','Direktur Perpajakan Internasional','Direktur Keberatan dan Banding','Direktur Teknologi Informasi dan Komunikasi','Direktur Data dan Informasi Perpajakan','Direktur Penyuluhan, Pelayanan, dan Humas','Direktur Transformasi Proses Bisnis','Direktur Pemeriksaan dan Penagihan','Direktur Potensi, Kepatuhan, dan Penerimaan','Sekretaris Direktorat Jenderal Pajak'],
+['Direktur Jenderal Pajak']];
+const pk=a=>a[Math.floor(rnd()*a.length)];
+const oo=(n,kw,kpp)=>({n,kw,kpp:kpp||n});
+const OFF={lokJ:[oo('KPP Pratama Jakarta Tebet','Kanwil DJP Jakarta Selatan II'),oo('KPP Pratama Jakarta Setiabudi Satu','Kanwil DJP Jakarta Selatan I'),oo('KPP Pratama Jakarta Kemayoran','Kanwil DJP Jakarta Pusat'),oo('KPP Pratama Jakarta Cengkareng','Kanwil DJP Jakarta Barat')],
+lokW:[oo('KPP Pratama Bandung Cibeunying','Kanwil DJP Jawa Barat I'),oo('KPP Pratama Semarang Candisari','Kanwil DJP Jawa Tengah I'),oo('KPP Pratama Malang Utara','Kanwil DJP Jawa Timur III'),oo('KPP Pratama Yogyakarta','Kanwil DJP DI Yogyakarta')],
+lokL:[oo('KPP Pratama Medan Petisah','Kanwil DJP Sumatera Utara I'),oo('KPP Pratama Makassar Selatan','Kanwil DJP Sulselbartra'),oo('KPP Pratama Pontianak','Kanwil DJP Kalimantan Barat'),oo('KPP Pratama Balikpapan','Kanwil DJP Kalimantan Timur dan Utara')],
+pel:[oo('KP2KP Sarmi','Kanwil DJP Papua dan Maluku','KPP Pratama Jayapura'),oo('KP2KP Tahuna','Kanwil DJP Suluttenggomalut','KPP Pratama Bitung'),oo('KP2KP Dabo Singkep','Kanwil DJP Kepulauan Riau','KPP Pratama Tanjung Pinang'),oo('KP2KP Waingapu','Kanwil DJP Nusa Tenggara','KPP Pratama Kupang')]};
+const MUTF={lokJ:'Macet barunya sama, kosnya beda.',lokW:'Kota baru, sambal baru, kereta yang jadwalnya sekadar usulan.',lokL:'Kamu menyeberang laut. Mama menyiapkan rendang lima kilo lagi.',pel:'Sinyal tinggal satu garis. Ayam di halaman kantor menyambutmu.'};
+function off(R){if(R.lv>=5)return 'Kantor Pusat DJP, Jakarta';if(!R.of)return '';return R.lv===4?R.of.kw:R.lv===3?R.of.kpp+' · '+R.of.kw:R.of.n+' · '+R.of.kw}
+const JAB=['Pelaksana','Account Representative','Kepala Seksi','Kepala KPP','Kepala Kanwil','Direktur','Dirjen Pajak'];
+const NEED=[0,4,5,6,7,8,8],MAXLV=[0,0,1,2,3,3,5,6];
+const EV=[];
+function norm(x){return {l:x[0],out:(Array.isArray(x[1])?x[1]:[[1].concat(x.slice(1))]).map(y=>{const ex=y[4]||{};return{w:y[0],r:y[1],fx:y[2]||{},fl:y[3]||'',end:ex.end||'',later:ex.later||null,mood:ex.mood||''}})}}
+function E(o){EV.push({c:o.c,k:o.k||'',ch:o.ch||'',who:o.who||'',e:o.e,say:o.say||'',t:o.t,o:o.o.map(norm),req:o.req,tw:!!o.tw,p:o.p===undefined?1:o.p})}
+const has=(R,f)=>R.f.includes(f);
+const PLACE={c:0,who:'',e:'📢',say:'',t:'Lulus D3 di usia 25, kamu menunggu hasil penempatan. Pengumumannya keluar jam 4 sore, bukan jam 2 seperti janji panitia. Satu angkatan menekan refresh di layar yang sama, seperti menunggu undian arisan.',o:[norm(['Buka PDF-nya sendiri di toilet',[
+[25,'Jakarta. Kos 2 juta, jendelanya menghadap tembok tetangga, tapi ada Indomaret 40 langkah dari pintu.',{D:-1,R:1},'lokJ'],
+[25,'Kantor di Jawa, 3 jam dari rumah. Cukup dekat buat disuruh pulang, cukup jauh buat punya alasan.',{R:1},'lokW'],
+[25,'Luar Jawa. Kamu cari di peta dan harus zoom sampai kelihatan satu pohon.',{M:-1,K:1},'lokL'],
+[25,'KP2KP di ujung peta. Kamu googling, hasilnya satu foto: bangunan kecil, ayam, dan tiang sinyal miring.',{K:1,M:-2},'pel']]]),
+norm(['Chat Mas Bayu, senior yang katanya kenal orang dalam',[
+[50,'Mas Bayu membalas "Aman, Dek." Sejam kemudian: Jakarta. Kamu merasa utang sesuatu, tapi belum tahu apa.',{I:-1},'lokJ,lobi',{later:{n:1,who:'bayu',r:'Mas Bayu kirim pesan: "Dek, inget seblak kemarin? Nanti aku minta tolong ya." Kamu tidak ingat pernah traktir seblak.',fx:{M:-1}}}],
+[50,'Centang satu seminggu penuh. Penempatanmu keluar: KP2KP. Besoknya Mas Bayu posting foto di Bali.',{M:-2,K:1},'pel']]]),
+norm(['Matikan HP, tidur dulu',[
+[25,'Bangun jam 9 malam, 212 notifikasi. Jakarta. Kamu menatap langit-langit lama sekali.',{M:1},'lokJ'],
+[25,'Kantor di Jawa. Mama sudah tahu duluan dari tetangga yang tahu dari grup entah apa.',{R:-1},'lokW'],
+[25,'Luar Jawa. Teman kosmu sudah memesankan tiket untukmu.',{R:1,M:-1},'lokL'],
+[25,'KP2KP. Tidurmu pulas, besok pagi kamu tidak.',{M:1,K:1},'pel']]])]};
+/* ---------- BAB 0 ---------- */
+E({c:0,e:'✈️',t:'Mama menyiapkan rendang 5 kilo, dibagi tiga plastik, dibungkus koran, ditambah nasihat 40 menit lewat telepon.',o:[
+['Bawa semuanya ke pesawat',[[60,'Bagasi kena denda. Rendangnya awet sampai bulan ketiga dan jadi alasan teman kosmu mau mengenalmu.',{D:-1,R:2}],[40,'Di kabin, orang sebelahmu mencium rendang, bertanya, lalu mengaku Kasi di kantor tujuan. Kalian ngobrol sampai mendarat.',{R:1,K:1},'kenalKasi']]],
+['Tinggalkan sebagian untuk adik','Adikmu habiskan dalam 2 hari. Mama mengirim voice note 6 menit tentang arti kehilangan.',{R:-1,M:1}],
+['Bagikan ke tetangga yang dulu pernah pinjami uang kos','Tetangga menerima sambil diam, lalu menyelipkan uang 50 ribu di sakumu. Kamu tidak bisa menolak.',{R:2,D:1}]]});
+E({c:0,e:'🎖️',t:'Sumpah PNS di lapangan jam 10. Matahari jam 10 itu serius. Topi pinjaman kebesaran.',o:[
+['Berdiri tegak, jangan berkedip',[[50,'Satu orang pingsan di baris depan. Itu bukan kamu, tapi kamu yang menangkapnya. Fotomu masuk grup angkatan.',{R:2,K:1}],[50,'Kamu yang pingsan. Jatuhnya pelan dan sopan. Julukan: "Pak Lemas".',{M:-1,R:1}]]],
+['Berdiri sambil ngunyah permen diam-diam','Tidak ketahuan. Permenmu itu satu-satunya hal yang membuatmu waras.',{M:1}],
+['Cari tempat teduh di belakang barisan',[[70,'Dapat teduh, kena tegur, dapat teman. Tiga orang di belakangmu ternyata bakal jadi rekan hidupmu.',{R:2,K:-1}],[30,'Senior pembina: "Kamu. Namamu?" Kamu sebut nama. Dia catat.',{K:-1,M:-1}]]]]});
+E({c:0,who:'marni',e:'🏠',say:'"Kamar 3x3. Jam malam jam 9. Tamu laki-laki cuma boleh sampai teras. Kamu kerja di mana?"',t:'Bu Marni memeriksa kamarmu dengan senter, seperti sedang mencari sesuatu yang tidak ada.',o:[
+['"Di kantor pajak, Bu."',[[60,'Bu Marni diam tiga detik. "Oh. Sewa naik sepuluh persen." Kamu tidak berani bertanya kenapa.',{D:-2},'marniSebal'],[40,'"Alhamdulillah. Nanti SPT saya dibantu ya." Kamu tersenyum. Kamu belum tahu apa yang kamu janjikan.',{R:1},'marniSebal']]],
+['"Pegawai swasta, Bu."','Bu Marni mengangguk. Dua minggu kemudian dia melihat kartu pegawaimu di jemuran. Dia tidak pernah membahasnya.',{I:-1,D:1},'bohong'],
+['Tidak jawab. Langsung tawarkan bantu angkat galon.',[[70,'Bu Marni menunjuk dispenser, lalu kulkas, lalu lemari. Kamu pulang kerja menemukan makan malam di depan pintu.',{R:2,K:-1},'marniBaik'],[30,'Galonnya kosong. Itu tes. Kamu tidak lulus, tapi kamu juga tidak diusir.',{M:-1}]]]]});
+/* ---------- BAB 1 ---------- */
+E({c:1,e:'🧾',t:'31 Maret. Antrean WP mengular ke parkiran. Jam 15.50, sistem lambat, dan Kasi belum bilang apa-apa.',o:[
+['Tutup loket sesuai jam pelayanan',[[50,'Satu WP merekam dan mengunggah. Viral dua hari. Atasan memanggilmu, lalu bilang "bagus, tegas", lalu menghela napas panjang.',{K:1,M:-2}],[50,'WP-nya ngamuk. Kasi muncul, membuka loket lagi, menatapmu, dan kembali ke ruangannya tanpa bicara.',{K:-1,M:-1}]]],
+['Layani semuanya sampai selesai',[[60,'Jam 21.40 tinggal kamu dan satu bapak yang bawa SPT istrinya, tetangganya, dan kucingnya. Kamu pulang naik ojek berdua dengan lelah.',{K:2,M:-2}],[40,'Jam 18.00 listrik padam. Kalian lanjut pakai senter HP. Besoknya atasan bertanya kenapa kamu pulang lewat tengah malam.',{K:1,M:-1,R:1}]]],
+['Dirikan loket darurat di warung kopi seberang',[[55,'Warung kopi penuh, WP terbantu, ibu warung dapat omzet. Foto kamu muncul di Instagram kota.',{R:2,K:1},'viral'],[45,'Kasi menegur: "Ini kantor atau warkop?" Dia lalu memesan kopi.',{K:-1,R:1}]]]]});
+E({c:1,who:'darmo',e:'🐔',say:'"Nak, ini buat Nak sendiri. Ayamnya dua. Yang satu lagi bertelur."',t:'Mbah Darmo, 78 tahun, datang membawa SPT ditulis tangan di kertas bungkus nasi dan dua ayam hidup di dalam kardus lubang-lubang.',o:[
+['Terima ayamnya, ayam kan bukan uang',[[50,'Ayamnya kamu pelihara diam-diam di kos. Bu Marni tahu dua hari kemudian. Ayamnya sekarang miliknya.',{R:1,M:-1},'ayam'],[50,'Kasi lewat dan melihat kardus bergerak. Kamu dicatat. Kamu diam-diam sesak.',{I:-1,M:-1},'ayam,rawan']]],
+['Tolak, bilang ini gratifikasi',[[60,'Mbah Darmo tersinggung dan pergi. SPT-nya belum diisi. Kamu menyusulnya ke warung dan membayar teh manisnya.',{I:1,R:-1,D:-1},'ayam'],[40,'Mbah Darmo malah terharu, mengajakmu makan di rumahnya. Cucunya menggambar wajahmu di buku sekolah.',{I:1,R:2},'ayam']]],
+['Minta ayamnya dititip di kantor, buat surat tanda terima resmi','Kasi tertawa lama. Surat tanda terima itu dibingkai di ruang tunggu dan dijadikan contoh pelatihan.',{I:1,K:1,R:1},'ayam,ayamResmi']]});
+E({c:1,who:'dimas',e:'🍜',say:'"Bro, minggu depan gue ganti. Sumpah demi nasi padang."',t:'Dimas, teman seangkatan yang ditempatkan di kota yang sama, meminjam uang. Katanya buat servis motor. Motormu tidak pernah dia sebut servisnya di mana.',o:[
+['Pinjamkan semua yang ada',[[40,'Seminggu kemudian dia ganti plus bonus nasi padang dua bungkus. Kamu curiga ada yang salah dengan dunia.',{D:1,R:1},'dimas'],[60,'Dia hilang tiga bulan. Lalu muncul dengan senyum dan tanpa uang. "Sabar ya, bro."',{D:-3,R:-1},'dimas']]],
+['Pinjamkan setengah, bilang setengahnya lagi sudah habis',[[70,'Dia terima, dia ganti, dia tidak pernah tahu kamu bohong. Kamu sedikit malu pada dirimu sendiri.',{D:0,I:-1},'dimas'],[30,'Dia tahu kamu bohong. Dia diam. Persahabatan sempat berhenti dua bulan.',{R:-2}]]],
+['Bilang kamu juga pas-pasan, padahal ada','Dia mengangguk dan pergi. Besoknya kamu melihatnya naik motor baru.',{M:-1,D:0}]]});
+E({c:1,e:'📶',t:'Laporan bulanan harus diunggah hari ini. Sinyal di kantor hanya ada di atas bukit di belakang, di dekat kandang kambing.',o:[
+['Naik bukit jam 9 malam',[[50,'Satu garis sinyal, 40 menit, 17 nyamuk. Laporan terkirim. Kambing menatapmu seperti kolega.',{K:1,M:-1}],[50,'Hujan. Kamu mengunggah dari bawah pohon pisang dengan HP dibungkus plastik. Berhasil.',{K:2,M:-2}]]],
+['Titip ke Dimas yang kebetulan ke kota',[[50,'Dimas mengunggah tepat waktu dan mengaku itu karyanya. Kamu tidak keberatan, awalnya.',{R:1,K:-1},'dimas'],[50,'Dimas lupa. Kamu telat sehari. Dia mentraktirmu soto sebagai penebusan.',{K:-1,R:1}]]],
+['Kirim besok, bilang jaringan error',[[40,'Kasi percaya. Kasi tidak percaya. Kasi menatapmu seperti ia pernah membuat alasan yang sama.',{I:-1}],[60,'Kasi mengangguk, "Jaringan memang sering." Ternyata benar-benar error satu kecamatan.',{M:1}]]]]});
+E({c:1,e:'💵',t:'Gaji pertama cair. Satu pesan Mama: "Nak, jangan dikirim. Simpan." Satu pesan lain dari Mama: "Nak, tolong kirim, genteng bocor."',o:[
+['Kirim semua ke rumah',[[60,'Mama menangis, Ayah pura-pura tidak. Genteng diperbaiki. Sisanya Mama simpan dan beli seekor sapi.',{R:2,D:0},'sapi',{later:{n:2,who:'',r:'Kabar dari rumah: sapi yang dibeli dari gajimu beranak kembar. Mama meminta nama untuk keduanya. Kamu pilih "SPT" dan "NPWP".',fx:{R:1,D:2,M:2}}}],[40,'Uangnya habis untuk renovasi dapur yang tidak kamu minta. Mama bilang itu hadiah untukmu.',{R:1,M:-1}]]],
+['Beli HP baru',[[100,'Bagus, cepat, mahal. Sehari kemudian layarnya retak. Kamu menatap retakan itu seperti melihat keputusanmu.',{D:-3,M:1}]]],
+['Traktir seluruh kantor makan siang',[[50,'Pak Hendra menepuk bahumu: "Kamu tahu uang itu tidak bakal balik kan?" Kamu tahu sekarang.',{D:-3,R:2,K:1}],[50,'Ada yang pesan dua porsi. Ada yang pesan tiga. Tagihanmu lebih besar dari gaji.',{D:-4,R:2}]]]]});
+E({c:1,who:'hendra',e:'📋',say:'"Ini laporan siapa? Kenapa angkanya cantik sekali?"',t:'Pak Hendra, Kasi berkumis dengan sifat lebih tajam dari ujung stabilo, menemukan satu laporan dengan angka yang terlalu rapi.',o:[
+['Jujur, angka itu dari kamu sendiri, sudah dicek tiga kali',[[60,'Dia memeriksanya satu per satu selama 40 menit dan akhirnya bilang "oke". Itu kata paling mahal yang pernah dia ucap.',{K:2,I:1}],[40,'Dia menemukan satu kesalahan kecil dan kamu dimarahi 20 menit. Setelahnya dia memberimu permen.',{K:1,M:-1,R:1}]]],
+['Bilang itu kerja tim, tanpa sebut nama','Pak Hendra menatapmu lama. "Kamu tahu itu berarti kamu yang tanggung jawab." Kamu tidak tahu. Sekarang tahu.',{K:0,M:-1}],
+['Bilang Dimas yang buat',[[50,'Dimas ditegur. Dimas menatapmu dari jauh. Sebulan kemudian dia membalas dengan caranya sendiri.',{I:-2,K:1},'rawan,dimasMarah'],[50,'Pak Hendra tidak percaya. Dia memeriksa sendiri dan menemukan Dimas memang yang buat. Kamu beruntung buta.',{I:-1}]]]]});
+/* ---------- BAB 2 ---------- */
+E({c:2,who:'laras',e:'💘',say:'"Kamu yang sering bawa ayam ke kantor itu ya? Aku Laras."',t:'Rekan sekantor mengenalkanmu ke Laras di warung bakso. Laras bekerja di bank. Dia cepat tertawa dan lebih cepat menghitung kembalian.',o:[
+['Ngobrol sampai warungnya tutup',[[50,'Jam 22.00 kalian berdua diusir ibu warung pakai sapu. Besoknya Laras mengirim pesan: "Bakso lagi?"',{R:2,M:1},'pacar'],[50,'Kalian ngobrol soal pajak. Laras menguap tiga kali. Kamu baru sadar setelah dia pulang.',{R:0,M:-1}]]],
+['Pura-pura harus lembur','Kamu pulang, makan mi instan, dan menatap langit-langit. Laras tidak mengirim apa-apa.',{K:1,R:-1}],
+['Bilang kamu tidak pandai pacaran, bilang apa adanya',[[65,'Laras tertawa. "Aku juga tidak. Ayo belajar bareng." Dia membuat jadwal. Kamu jatuh cinta pada jadwalnya.',{R:2,M:1},'pacar'],[35,'Laras mengangguk sopan. Itu satu-satunya kali kalian bertemu.',{R:-1}]]]]});
+E({c:2,who:'bu_marni',e:'🏠',t:'Kos naik harga lagi. Ibu kos menempelkan pengumuman di pintu: "Sehubungan dengan kenaikan harga cabai."',o:[
+['Protes baik-baik dengan data',[[40,'Bu Marni mengangguk. "Kamu pegawai pajak, kamu tahu cara menghitung. Saya tidak." Harga turun, kamu merasa aneh.',{D:1,M:1}],[60,'Bu Marni menatapmu lama. "Nak, saya juga bayar pajak." Kamu tidak berani menjawab.',{D:-1}]]],
+['Pindah kos, ada yang lebih murah di dekat pasar',[[50,'Lebih murah, lebih bising, dan ada ayam jago yang berkokok jam 2 pagi. Kamu mulai paham ayam.',{D:2,M:-2}],[50,'Kosnya bagus, tapi ibu kosnya mengira kamu mahasiswa dan memanggilmu "Dek" sampai dua tahun.',{D:1,R:0}]]],
+['Bayar saja, lalu bantu Bu Marni urus warung kecilnya di depan',[[100,'Kamu tahu soal PPh final dan Bu Marni tahu soal rasa. Warungnya mulai ramai. Bu Marni menyelipkan sambal ke pintumu tiap Sabtu.',{R:2,D:-1},'marniBaik']]]]});
+E({c:2,e:'🏖️',t:'Cuti tahunan boleh diambil. Kasi bilang "boleh" dengan intonasi yang berarti "silakan, kalau kamu berani".',o:[
+['Ambil semuanya',[[60,'Kamu pulang kampung seminggu, tidur, makan, dan tidak membuka HP. Itu aneh dan menyenangkan.',{M:3,K:-1}],[40,'Hari ke-3 cuti, Kasi telepon: "Cuma tanya satu hal." Satu hal itu 14 hal.',{M:-1,K:1}]]],
+['Ambil setengah, bawa laptop','Kamu duduk di pantai mengetik laporan. Anak kecil bertanya apakah kamu bos.',{K:1,M:0}],
+['Tunda, Kasi sedang butuh kamu',[[50,'Kasi menghargai itu dan lupa mengatakan. Setahun kemudian kamu masih punya 12 hari cuti hangus.',{K:1,M:-2}],[50,'Dimas yang ambil cuti, jadi kamu bekerja dua orang. Dimas kirim foto pantai.',{K:1,M:-2},'dimasMarah']]]]});
+E({c:2,e:'🎓',t:'Pengumuman seleksi tugas belajar. Pendaftaran tutup besok, dan kamu baru sempat membaca syaratnya.',o:[
+['Begadang menyiapkan berkas',[[40,'Berkas lolos, ujian lolos, kamu berhasil. Entah bagaimana. Kamu tidak pernah lagi percaya "tidur itu penting".',{K:2,M:-1}],[60,'Berkas lolos, ujian tidak. Kamu belajar bahwa kopi tidak menyembuhkan kurang pengetahuan.',{M:-2}]]],
+['Biarkan lewat, tahun depan masih ada',[[60,'Tahun depan syaratnya berubah. Kamu tidak memenuhi syarat baru.',{K:-1}],[40,'Tahun depan memang ada, dan lebih mudah. Kamu bahkan sempat belajar.',{K:1}]]],
+['Minta Laras bantu cek berkasnya',[[100,'Laras menemukan 3 kesalahan dan sebuah foto lamamu. Kalian tertawa sampai kopinya dingin.',{R:2,K:1}]]]],req:R=>R.f.includes('pacar')});
+E({c:2,who:'dimas',e:'💼',say:'"Bro, ikut gue usaha. Cuma modal 10 juta, balik 30 dalam tiga bulan."',t:'Dimas muncul di depan kosmu membawa map plastik dan sepatu yang kelihatan lebih mahal dari motormu.',o:[
+['Ikut sedikit saja, 2 juta',[[50,'Tiga bulan kemudian kamu dapat 6 juta. Kamu bahagia, lalu cemas. Kenapa cepat sekali?',{D:3,I:-1},'dimasBisnis'],[50,'Dimas menghilang. Nomornya mati. Pacarnya bilang dia di Bali.',{D:-2,M:-1}]]],
+['Tanya detail: izin, laporan, siapa pengurusnya','Dimas menjawab pelan-pelan dan berubah-ubah. Kamu menolak. Dimas tersenyum seperti orang yang sudah menyiapkan opsi kedua.',{I:1,R:-1}],
+['Ikut penuh 10 juta',[[20,'Berhasil. Kamu mendapat 30 juta. Kamu tidak tahu apakah harus senang.',{D:6,I:-2},'dimasBisnis'],[80,'Platformnya tutup dua bulan kemudian. Dimas ikut menangis di telepon, entah sungguh atau tidak.',{D:-6,M:-2}]]]],req:R=>true});
+/* ---------- BAB 3 ---------- */
+E({c:3,e:'📑',t:'Kasi minta presentasi 40 slide untuk rapat besok pagi. Dia kasih waktu "sampai sore". Sekarang jam 4 sore.',o:[
+['Kerjakan semalaman, tanpa tidur',[[60,'Jam 3 pagi kamu sadar kamu salah ukuran font di 22 slide. Rapat berjalan baik. Kamu lupa namamu sendiri sebentar.',{K:2,M:-2}],[40,'Presentasimu bagus, tapi Pak Hendra menunjuk satu angka. "Kenapa begini?" Kamu menatap angka itu seperti menatap mantan.',{K:1,M:-1}]]],
+['Bagi tugas ke staf baru dan jangan sebut kamu bosnya',[[50,'Staf itu lebih jago dari kamu. Dia dapat pujian, kamu dapat pelajaran.',{R:1,K:0,I:1}],[50,'Dia tidak berani bilang tidak. Dia menangis di toilet. Kamu mendengar dari OB.',{M:-2,R:-1}]]],
+['Bilang "jujur, ini tidak mungkin selesai, mau 15 slide yang bagus atau 40 yang buru-buru?"',[[50,'Kasi terdiam. "Yang bagus." Dia lalu menambahkan, "Tapi besok pagi tetap jam 8."',{K:1,I:1}],[50,'Kasi: "Saya tidak minta pendapat." Kamu mengerjakan 40 slide.',{K:0,M:-2}]]]]});
+E({c:3,who:'hendra',e:'🌙',say:'"Kamu tahu nggak kenapa saya galak?" "Karena saya capek bohong ke atasan soal anak buah yang malas."',t:'Jam 22.00. Pak Hendra masih di kantor. Dia menyeduh kopi dua gelas dan menaruh satu di mejamu tanpa bicara.',o:[
+['Terima kopinya dan duduk diam',[[70,'Kalian diam 20 menit. Setelah itu dia membuka satu folder: kasus yang bertahun-tahun dia pendam. Dia tidak minta pendapatmu. Dia hanya ingin ada yang tahu.',{R:2,I:1,M:-1},'tahuHendra'],[30,'Kopinya terlalu pahit. Kalian pulang tanpa bicara. Besoknya dia memperlakukanmu seperti biasa.',{M:0}]]],
+['Bilang "Pak, kita pulang saja, ini sudah malam"','Pak Hendra tertawa pendek. "Kamu pikir saya punya rumah yang menunggu." Itu bukan pertanyaan. Kamu menyesal bertanya.',{R:1,M:-1}],
+['Tanya kenapa dia belum pulang',[[50,'"Soalnya di rumah ada anak yang tidak mau bicara sama saya." Pertama kalinya kamu melihat Pak Hendra kecil.',{R:2},'tahuHendra'],[50,'"Kamu mau naik jabatan? Jangan tanya soal itu." Kamu mundur.',{K:-1}]]]]});
+E({c:3,who:'anto',e:'📊',say:'"Cuma sedikit, bro. Angka bulan ini kurang tiga persen. Rapikan saja, ya."',t:'Anto, rekan sesama pelaksana yang sudah 7 tahun di kantor, meminta bantuanmu "membereskan" laporan target bulan ini sebelum diperiksa Kasi.',o:[
+['Tolak, tapi bantu cari cara sah',[[50,'Kalian menemukan cara sah yang butuh dua minggu. Targetnya tetap meleset. Anto menatapmu seolah kamu bercanda.',{I:1,K:0,R:-1}],[50,'Cara sahnya berhasil. Anto lupa bilang terima kasih, tapi dia mengirimkan kue lapis dari mamanya.',{I:1,K:1,R:1}]]],
+['Rapikan sedikit saja, satu angka',[[60,'Tidak ada yang tahu. Tidak ada yang bertanya. Itu hal paling menakutkan.',{I:-2,K:1},'rapikan'],[40,'Pak Hendra memeriksa laporanmu dan berhenti di angka itu lama. Dia tidak bertanya. Dia menandai pinggir kertasnya dengan pensil.',{I:-2,K:0},'rapikan,rawan']]],
+['Laporkan ke Pak Hendra',[[50,'Pak Hendra mengangguk: "Terima kasih." Anto dimutasi. Kamu dimusuhi setengah kantor.',{I:2,R:-2},'peluit'],[50,'Pak Hendra: "Saya sudah tahu dari bulan lalu. Kamu terlambat." Kamu jadi saksi.',{I:1,R:-1,M:-1},'peluit']]]]});
+E({c:3,e:'🚚',t:'SK mutasi turun. Namamu di halaman 14, ukuran huruf lebih kecil dari yang lain. Kamu harus berangkat dua minggu lagi.',o:[
+['Terima, berangkat tanpa komentar',[[100,'Kota barunya punya sambal yang tidak kamu kenal dan kos yang tidak kamu pilih. Kamu menyesuaikan diri lebih cepat dari yang kamu kira.',{K:1,R:-1},'pel']]],
+['Ajukan keberatan resmi dengan alasan keluarga',[[30,'Disetujui. Kamu tetap di tempat, dan satu orang lain dikirim menggantikanmu. Namanya dilihat orang.',{M:1,R:-1}],[70,'Ditolak. Kamu berangkat dengan catatan "banyak alasan".',{K:-1,M:-1},'pel']]],
+['Hubungi Mas Bayu',[[100,'Mas Bayu tidak membalas. Dua hari kemudian ada pesan dari nomor lain: "Dek, ini Mas. Nanti kita bicara."',{M:-1},'bayuHubung']]]],req:R=>true});
+E({c:3,e:'🏆',t:'Kantormu juara penerimaan se-Kanwil. Hadiahnya: piala plastik dan makan siang di restoran padang bersama Kakanwil.',o:[
+['Datang makan, duduk dekat pintu',[[50,'Pak Wiryo, Kakanwil, memanggilmu. "Kamu yang dulu bawa surat tanda terima ayam?" Namamu sudah beredar.',{R:1,K:1}],[50,'Kamu makan diam-diam dan pulang. Tidak ada yang ingat kamu ada.',{M:1}]]],
+['Cari kesempatan bicara dengan Kakanwil soal ide kecilmu',[[40,'Pak Wiryo mendengarkan 5 menit, mencatat, dan ide itu benar-benar dipakai tiga bulan kemudian. Namamu tidak disebut.',{K:1,I:-1}],[60,'Pak Wiryo: "Menarik. Tulis memo." Kamu menulis memo. Memonya hilang.',{K:0,M:-1}]]],
+['Tinggalkan acara, kamu sedang capek',[[70,'Rekan menggantikanmu mengambil piala. Namamu tidak muncul di fotonya.',{M:2,K:-1}],[30,'Kamu pulang dan tidur 12 jam. Itu juga hadiah.',{M:3}]]]]});
+/* ---------- BAB 4 ---------- */
+E({c:4,who:'andi',e:'🍽️',say:'"Santai saja. Saya cuma ingin kenal. Tidak ada urusan kerja."',t:'Koh Andi, pengusaha yang berkasnya ada di mejamu, mengundangmu makan malam di restoran yang menunya tidak punya harga.',o:[
+['Datang, pesan yang paling murah, bayar sendiri',[[50,'Koh Andi tersenyum. "Anak muda sekarang sombong." Dua tahun kemudian dia jadi WP paling rapi.',{D:-3,I:1}],[50,'Dia tidak tersinggung. Dia malah bertanya soal ibumu. Percakapan lebih menyeramkan dari ajakan suap.',{I:1,M:-1}]]],
+['Tolak sopan lewat pesan',[[100,'Koh Andi: "Baik, saya mengerti." Dua bulan kemudian ada audit atas usahanya dan kamu bukan yang memeriksa. Tapi kamu yang dicurigai.',{I:1,M:-2},'dicurigai']]],
+['Datang dan terima semuanya, termasuk traktirannya',[[55,'Makanannya enak, percakapannya biasa saja. Itu justru bagian terburuknya. Kamu mulai merasa wajar.',{I:-3,D:1},'rawan'],[45,'Malam itu direkam seseorang. Kamu tidak tahu siapa.',{I:-3,M:-2},'rawan,direkam']]]]});
+E({c:4,e:'📱',t:'Video penyuluhan pajak yang kamu buat sambil joget viral. 1,3 juta penonton dalam satu malam. Atasan menelepon jam 6 pagi.',o:[
+['Lanjutkan, bikin seri kedua',[[50,'Seri kedua lebih ramai. Kamu diundang ke acara radio. Pak Hendra: "Kamu masih ingat kerja?" Kamu masih.',{R:2,K:1},'viral'],[50,'Seri kedua dikritik netizen. Ada yang mengirim email kritikan sepanjang 4 halaman. Kamu membacanya semua.',{M:-2,R:1},'viral']]],
+['Hapus videonya',[[60,'Sudah ada yang menyimpan. Videomu jadi stiker WA satu kota.',{M:-1}],[40,'Hilang sunyi. Kamu lega. Pak Wiryo kecewa, dia sudah bilang ke atasannya.',{M:1,K:-1}]]],
+['Terima tawaran sponsor teh botol',[[50,'Honornya cukup bayar DP motor. Kasi bertanya apakah itu boleh. Kamu bertanya balik. Nobody knows.',{D:3,I:-1},'viral'],[50,'Kamu berhenti di tengah negosiasi karena sadar sesuatu. Sponsornya WP di kantormu.',{I:1,D:0}]]]]});
+E({c:4,e:'🛋️',t:'Konsultan pajak besar menawarkan gaji tiga kali lipat. Mereka bilang jam kerjanya fleksibel. Kamu tidak yakin fleksibel untuk siapa.',o:[
+['Terima, dan resign',[[100,'Kamu pamit dengan kue brownies dan air mata. Hari pertama di kantor baru kamu sadar mejamu tidak ada kursinya.',{D:6},'resign',{end:'resign'}]]],
+['Tolak, tapi minta naik gaji ke kantor',[[10,'Disetujui! Rekan kantormu iri sampai tidak bisa bernapas.',{D:2,K:1}],[90,'"Nanti kita bahas." Kamu mengenali kalimat itu sekarang. Itu artinya tidak.',{M:-1}]]],
+['Tolak, tanpa banyak cerita',[[100,'Beberapa bulan kemudian konsultan itu ditutup karena kasus. Kamu membaca beritanya sambil makan gorengan.',{K:1,I:1}]]]]});
+E({c:4,e:'🧳',t:'Diklat 3 minggu di kota dingin. Peserta 120 orang. Colokan 1. Wi-Fi ada, dan hanya jalan jika kamu berdiri di toilet.',o:[
+['Ikut sungguh-sungguh sampai hafal',[[100,'Kamu pulang dengan sertifikat, jaket, dan satu teman dari Papua yang mengundangmu ke desanya.',{K:2,M:-1,R:1},'kenalPapua']]],
+['Jadi MC acara malam',[[100,'Kamu dikenal satu angkatan. Nilai ujianmu pas-pasan, tapi namamu muncul di undangan pernikahan tiga orang.',{R:2,K:0}]]],
+['Tukar colokan dengan makanan',[[100,'Kamu menguasai satu-satunya colokan dan jadi presiden tidak resmi. Ada yang bilang kamu mirip Pak Hendra.',{R:1,D:-1}]]]]});
+/* ---------- BAB 5 ---------- */
+E({c:5,who:'hendra',e:'📨',say:'"Ada surat dari KITSDA. Saya tidak bisa bilang apa-apa. Tapi saya sarankan kamu mandi dulu."',t:'Surat panggilan klarifikasi dari Direktorat KITSDA. Satu halaman, bahasa resmi, tapi kamu membacanya seperti surat dari mantan.',o:[
+['Datang jujur, bawa semua catatan',[[70,'Kamu menjelaskan semuanya selama empat jam. Pemeriksa bertanya, "Kenapa kamu catat sebanyak ini?" Kamu jawab tidak tahu. Itu menyelamatkanmu.',{I:1,M:-2}],[30,'Catatanmu cukup, tapi ada satu bagian yang tidak bisa kamu jelaskan. Kamu dapat peringatan keras.',{I:-1,K:-1,M:-2}]]],
+['Cari Anto atau Mas Bayu, minta bantuan',[[40,'Salah satunya ternyata sudah lebih dulu diperiksa. Kamu mundur pelan-pelan.',{I:-1,M:-2},'kasus'],[60,'Mereka tidak membalas. Itu cukup memberitahumu semuanya.',{M:-3},'kasus']]],
+['Pura-pura sakit seminggu',[[100,'Surat kedua datang lebih tebal. Kamu menyesal tidak datang pertama.',{I:-2,M:-2},'kasus']]]],req:R=>has(R,'rawan')||has(R,'rapikan'),tw:true});
+E({c:5,e:'🔥',t:'Pagi itu kamu bangun, menatap plafon, dan berpikir: apa gunanya? Itu bukan pertanyaan. Itu keletihan yang menyamar jadi filsafat.',o:[
+['Cuti panjang, matikan HP',[[70,'Dua minggu di rumah ibu. Kamu tidur, makan, dan dimarahi soal piring. Kamu merasa 10 tahun lebih muda.',{M:4,K:-1}],[30,'Cutimu baru dua hari, Kasi baru minta kamu kembali. Kamu kembali. Kamu ingin menangis tapi malas.',{M:1,K:1},'burnout']]],
+['Teruskan, kerja lebih keras',[[100,'Tiga bulan lagi kamu juara. Kamu juga mulai bicara sendiri di kamar mandi.',{K:2,M:-3},'burnout']]],
+['Cari hobi baru',[[60,'Kamu mulai memancing. Pulang dengan satu ikan dan enam joran. Tapi kamu tersenyum.',{M:2,D:-1}],[40,'Kamu memelihara kucing. Kucing itu galak. Kamu akhirnya punya atasan yang benar.',{M:2,R:1}]]]]});
+E({c:5,e:'🩺',t:'Telepon dari rumah jam 2 pagi: Ayah masuk rumah sakit. Kamu di pulau, rumahmu di pulau lain. Kapal berangkat jam 7.',o:[
+['Cuti darurat, berangkat pagi itu',[[100,'Kamu tiba saat Ayah sudah stabil. Ayah menegurmu: "Kerja saja, jangan panik." Tapi dia menggenggam tanganmu seharian.',{R:3,K:-2}]]],
+['Kirim uang dan telepon tiap malam',[[100,'Ayah sembuh. Mama bilang tidak apa-apa. Nadanya bilang apa-apa.',{D:-3,R:-1,M:-1}]]],
+['Ajukan mutasi dekat rumah',[[40,'Disetujui setelah 8 bulan. Kamu sadar kamu lebih dibutuhkan di rumah dibanding kantor.',{R:3,K:-1,M:2}],[60,'Ditolak. Alasan: "kebutuhan organisasi". Kamu menyimpan surat itu.',{M:-2}]]]]});
+E({c:5,e:'🔥',t:'Listrik padam tiga hari. Server mati. Genset kantor bunyi seperti ayam tersedak, lalu ikut mati.',o:[
+['Kerja manual, catat di buku besar',[[100,'Kalian duduk melingkar mencatat sambil bercerita. Hari ketiga ada yang menangis soal rumah tangganya. Kamu baru tahu dia punya anak.',{R:2,K:1}]]],
+['Pergi ke warnet satu kota',[[60,'Warnetnya penuh. Kamu menemukan satu bilik yang bau rokok dan sinyal penuh. Kamu menyelesaikan laporan sambil menahan napas.',{K:1,D:-1}],[40,'Warnet tutup. Kamu membeli kopi dan duduk memandangi pohon.',{M:2}]]],
+['Pulang saja, lapor besok',[[60,'Kasi mengangguk. "Tepat." Itu satu-satunya kali dia memuji.',{M:1,K:0}],[40,'Besoknya dia berbisik pada atasan: "Dia yang pulang duluan." Kamu mendengar.',{K:-1,M:-1}]]]]});
+E({c:5,e:'👔',t:'Kepala kantor baru: perfeksionis, mengatur font memo sampai tiga kali revisi. Tiap rapat dia mulai dengan "Saya tidak mau ribut, tapi".',o:[
+['Ikuti semua yang dia mau',[[100,'Kamu jadi ahli Times New Roman 12. Kamu tidak punya hobi. Kamu punya template.',{K:1,M:-2}]]],
+['Debat dengan data dan grafik',[[50,'Dia terdiam, mengangguk, dan menyetujui. Kamu merasa jadi pahlawan.',{K:2,R:-1}],[50,'Dia menerima datamu lalu memintamu presentasi ulang di depan 40 orang. Kamu berkeringat.',{K:1,M:-2}]]],
+['Ciptakan template yang dia suka',[[100,'Template-mu dipakai se-Kanwil. Seseorang bilang: "Ini template Mas siapa?" Kamu bilang namamu. Itu hal terbesar yang pernah kamu capai.',{K:2,R:1}]]]]});
+/* ---------- BAB 6 ---------- */
+E({c:6,e:'🖥️',t:'Rapat pusat. Kamu diminta paparan 5 menit. Slide-mu 80 halaman, karena tidak ada yang bilang 5 menit itu sungguhan.',o:[
+['Potong jadi 5 slide, sebelum masuk ruangan',[[100,'Moderator tersenyum untuk pertama kali sepanjang tahun. "Akhirnya ada yang mengerti."',{K:1,R:1}]]],
+['Presentasikan semua dengan percaya diri',[[35,'Lima menit jadi 55. Kamu dapat tepuk tangan dari ruangan yang tampak lega selesai.',{K:1}],[65,'Dipotong di slide 17. Kamu tetap merasa luar biasa dan pulang pakai taksi.',{M:-1}]]],
+['Bawa kue untuk peserta',[[100,'Kuenya habis, pendapatmu diterima. Apakah itu kausalitas atau kebetulan, kamu tidak tanya.',{R:2,D:-1}]]]]});
+E({c:6,who:'wiryo',e:'🏛️',say:'"Saya baca catatan lama kamu. Kamu pernah mengembalikan ayam ke Mbah Darmo? Bagus. Tapi kamu pernah juga bohong soal pekerjaanmu ke ibu kosmu."',t:'Pak Wiryo, sekarang Kakanwil, memanggilmu. Di mejanya ada map tebal dengan namamu di sampul.',o:[
+['Akui semuanya, termasuk yang tidak ditanya',[[60,'Pak Wiryo menutup map. "Orang yang mengaku hal kecil biasanya tidak menyimpan hal besar." Dia tersenyum aneh.',{I:2,K:1}],[40,'Dia mencatat semua pengakuanmu dan tidak berkata apa-apa. Itu lebih mengerikan.',{I:1,M:-2}]]],
+['Bilang itu masa lalu, bagaimana soal sekarang?',[[50,'"Pintar. Tapi masa lalu itu kontrak yang belum ditandatangani." Dia memberimu tugas besar.',{K:2,M:-1}],[50,'Dia tertawa. "Kamu lawyer atau pegawai?" Kamu tidak yakin pujian atau ejekan.',{K:0}]]],
+['Tanya apa tujuan pertemuan ini',[[100,'Dia tersenyum. "Saya ingin tahu kamu bisa dipercaya atau cuma pandai." Kamu belum tahu jawabannya sendiri.',{M:-1,I:0}]]]],req:R=>true,p:.5});
+E({c:6,e:'🎤',t:'Kamu diminta jadi narasumber seminar bertema "Integritas di Era Digital". Panitia mengirim naskah dari pihak yang lain. Naskah itu tentang kamu.',o:[
+['Ikuti naskah persis',[[100,'Tepuk tangan sopan. Kamu merasa jadi iklan layanan masyarakat.',{R:1,I:0}]]],
+['Buang naskah dan bicara apa adanya',[[50,'Kamu bercerita soal ayam, soal Bu Marni, soal angka yang kamu rapikan satu kali. Hening. Lalu tepuk tangan panjang.',{I:2,R:2}],[50,'Kamu menyebut hal yang tidak seharusnya kamu sebut. Panitia pucat. Wartawan mencatat.',{I:1,M:-2,K:-1}]]],
+['Ganti topik jadi "Bagaimana Tidak Burnout"',[[100,'Peserta berterima kasih. Dua orang menangis. Satu orang menawarimu kerja.',{R:2,M:2}]]]]});
+E({c:6,e:'📦',t:'Audit eksternal. Auditor datang dengan 14 koper dokumen dan tidak tersenyum sekali pun sejak hari pertama.',o:[
+['Siapkan semua rapi sebelumnya, urut per tanggal',[[100,'Auditor menulis satu kata di laporannya: "Memuaskan". Kamu menyimpan fotokopinya.',{K:1,I:1,M:-1}]]],
+['Panik bersama satu kantor, lembur massal',[[100,'Kalian tidur di lantai. Kebersamaan lahir dari krisis dan mi instan.',{R:2,M:-2}]]],
+['Berharap yang terbaik, dan pergi cuti',[[40,'Tidak ada apa-apa. Kamu pulang dan baru sadar kamu sudah cuti lama.',{M:2}],[60,'Pas kamu cuti, ada temuan di bagianmu. Kamu kembali ke surat panggilan.',{I:-2,M:-2},'kasus']]]]});
+E({c:6,who:'andi',e:'📞',say:'"Saya titip salam saja dari Bapak Menteri. Tidak ada maksud apa-apa."',t:'Koh Andi, kini jauh lebih tua dan lebih kaya, meneleponmu. Dia menyebut nama seseorang yang kamu tahu, dan seseorang itu tidak ada hubungannya dengan apa pun, kecuali bahwa dia ada.',o:[
+['Tolak dan catat nomornya',[[60,'Kamu melapor ke Pak Hendra. Dia mengangguk. "Aku tunggu telepon itu dari dulu." Ternyata dia sudah mengintai Koh Andi bertahun-tahun.',{I:2,R:1},'peluit'],[40,'Koh Andi tertawa. "Kamu mirip Hendra." Telepon ditutup.',{I:1}]]],
+['Dengarkan sampai habis, tanpa komitmen apa-apa',[[100,'Dia bicara 40 menit. Kamu tidak berjanji apa-apa. Dua hari kemudian ada gosip bahwa kamu berjanji banyak.',{I:-1,M:-2}]]],
+['Terima "titipan", asal proyeknya wajar',[[100,'Awalnya wajar. Lalu tidak. Lalu ada orang yang mengenakan rompi mendatangi mejamu.',{I:-3,D:3},'kasus']]]]});
+/* ---------- BAB 7 ---------- */
+E({c:7,e:'🎂',t:'Pesta perpisahan rekan. Kenangan yang dikumpulkan: "orang yang paling sering bilang: sebentar, saya tanya Kasi dulu."',o:[
+['Pidato singkat, jujur, sedikit lucu',[[100,'Kamu menyebut hal-hal kecil yang dia lakukan. Dia menangis. Kamu juga. Seseorang di belakang memotret.',{R:2,M:1}]]],
+['Buat video kenangan dari semua foto di grup',[[100,'Videonya 14 menit. Tidak ada yang berani memotong. Dia pulang dengan flash disk dan air mata.',{R:2}]]],
+['Kabur ke pantry makan gorengan',[[100,'Di pantry ada tiga orang lain yang punya ide sama. Kalian makan dalam diam yang sangat damai.',{M:1}]]]]});
+E({c:7,e:'👶',t:'Kamu diminta membimbing CPNS baru. Di hari pertama, seorang dari mereka bertanya: "Pak/Bu, kok bisa tahan?"',o:[
+['Jawab jujur: sering tidak tahan',[[100,'Mereka tertawa lega. Salah satu dari mereka sekarang menelepon kamu tiap Minggu soal hidupnya. Kamu tidak keberatan.',{R:2,M:2}]]],
+['Beri nasihat panjang tentang karier',[[100,'Mereka mencatat. Seseorang merekam. Nasihatmu muncul jadi kutipan di story IG yang kamu tidak tahu.',{R:1,K:1}]]],
+['Bilang "kopi" lalu pergi',[[100,'Besoknya tiap pagi ada kopi di mejamu. Itu tradisi sekarang. Kamu tidak berani menghentikannya.',{R:1,D:-1}]]]]});
+E({c:7,e:'📖',t:'Kamu menulis memoar: "Dari KP2KP sampai ke Hati". Penerbit kecil tertarik, dengan syarat ada bab "yang seru".',o:[
+['Terbitkan tanpa tambahan',[[100,'Terjual 50 eksemplar, 40 dibeli keluargamu. Satu ulasan bintang lima dari orang bernama "Mbah Darmo Fans".',{D:2,R:2}]]],
+['Tambahkan gosip kantor secukupnya',[[50,'Bukunya laris. Atasan, mantan atasan, dan rekan lama menelepon. Tiga orang tidak lagi menyapamu.',{D:4,I:-1,R:-2}],[50,'Penerbit mengubah semua nama jadi inisial. Semua orang tahu siapa itu. Kamu tidak minta maaf.',{D:3,R:-1}]]],
+['Simpan di laci untuk cucu',[[100,'Cucumu tidak akan baca. Tapi suatu hari mungkin.',{M:1}]]]]});
+E({c:7,e:'🌅',t:'Tahun terakhir. Tinggal beberapa bulan. Orang-orang mulai memanggilmu "senior" dengan nada yang terlalu sopan.',o:[
+['Tetap rajin sampai hari terakhir',[[100,'Kamu pensiun dengan hormat dan keseleo pinggang. Kamu membawa pulang pot bunga dari meja.',{K:1,M:-1}]]],
+['Santai, nikmati sisa waktu',[[100,'Kamu mulai menyapa semua orang, termasuk satpam yang bahkan tidak kamu tahu namanya sebelumnya. Mereka kaget.',{M:2,R:1,K:-1}]]],
+['Rapikan arsip untuk pengganti',[[100,'Penggantimu menangis saat membuka lemari. Arsipnya seperti perpustakaan kecil dengan indeks. Kamu menaruh catatan di dalamnya.',{K:1,R:1,I:1}]]]]});
+/* ---------- INSIDENTAL ---------- */
+E({c:0,k:'lucu',who:'toton',e:'🍜',say:'"Bro, ini mi instan ketiga gue. Lo mau kuah atau goreng?"',t:'Malam pertama di kota baru, listrik kos padam. Toton dari angkatanmu mengetuk pintu membawa kompor mini dan satu dus mi instan.',o:[['Masak bareng di teras','Kalian menghabiskan lima bungkus dan bercerita sampai pagi. Toton menangis sedikit soal ibunya. Kamu pura-pura tidak lihat.',{R:2,M:1}],['Pura-pura sudah tidur','Kamu mendengar dia makan sendirian di teras. Perutmu berbunyi lebih keras dari seharusnya.',{M:-1}],['Tukar mi dengan sisa rendang','Toton memuji rendang itu seperti puisi dan bersumpah jadi saksi pernikahanmu.',{R:2,D:1}]]});
+E({c:0,k:'sedih',e:'📞',t:'Malam pertama di kos, Mama menelepon dan hanya bernapas. Lalu: "Nggak apa-apa, Nak. Mama cuma mau dengar suaramu."',o:[['Ceritakan hari ini dari awal','Kamu bercerita satu jam, dua puluh menit di antaranya soal ayam. Mama tertawa di sela suara hidungnya.',{R:2,M:2}],['Bilang sibuk, telepon besok','Besok kamu telepon. Mama tidak mengangkat. Kamu menatap layar sampai tertidur.',{R:-2,M:-1}],['Kirim foto kamar biar Mama tenang','Mama membalas 14 stiker dan satu foto Papa mengacungkan jempol dari balik pintu.',{R:1,M:1}]]});
+E({c:1,k:'tegang',who:'pio',e:'🧯',say:'"Aku cuma mau panasin bekal. Panasin, bukan bakar."',t:'Alarm kebakaran berbunyi di tengah antrean SPT. Pio sedang menanak nasi di pantry dan asap sudah sampai ruang Kasi.',o:[['Ambil APAR, padamkan',[[60,'Apinya padam. Kamu berlumur busa putih dan dijuluki "Pak Damkar". Antrean bertepuk tangan.',{K:1,R:2}],[40,'APAR-nya kedaluwarsa sejak 2019. Kalian padamkan pakai galon. Kasi terjebak di toilet.',{R:1,K:-1}]]],['Evakuasi WP dulu, tertib','Semua selamat. Kamu dapat sertifikat evakuasi. Pio dapat ceramah 40 menit dan tidak pernah lagi masak.',{K:1,I:1,R:1}],['Selamatkan berkas SPT dulu',[[50,'Berkas selamat, bajumu hangus sedikit. Kasi menyebutmu "dedikasi" dan "agak bodoh" dalam satu kalimat.',{K:2,M:-1}],[50,'Tinta luntur. WP menyebutmu pahlawan sambil minta cetak ulang.',{K:1,M:-2}]]]]});
+E({c:1,k:'seru',e:'🏍️',t:'Kamu diminta mengantar surat teguran ke desa terpencil naik motor dinas. Separuh jalannya adalah sungai.',o:[['Seberangi sungai langsung',[[50,'Motor menang, kamu basah, surat kering di dalam plastik. Kepala desa menyambutmu dengan kelapa muda.',{K:2,M:1}],[50,'Motor mati di tengah sungai. Dua anak dan satu kerbau membantu mendorong. Kamu tidak akan lupa.',{R:2,M:-1}]]],['Putar balik cari jembatan','Jembatannya ada, 12 km lebih jauh. Kamu tiba maghrib dan disangka hantu bermotor.',{K:1,M:-1}],['Telepon kepala desa minta dijemput','Kepala desa datang naik perahu, membawa teh, lalu memintamu menikahi keponakannya. Kamu menolak dengan sopan.',{R:1}]]});
+E({c:2,k:'lucu',who:'kev',e:'📈',say:'"Rumus ini cuma aku yang ngerti. Jangan sentuh, jangan napas."',t:'Kev menyusun rekap 40 sheet. Senin pagi file-nya hilang dan Kev menatapmu seperti detektif.',o:[['Bantu cari di semua laptop','Ketemu di folder "baru_baru_final_FIX_revisi3". Kev menangis haru dan mentraktirmu bakso.',{R:2,M:1}],['Bilang kamu tidak menyentuhnya','Memang bukan kamu. Tapi kamu tetap diinterogasi 30 menit dan sekarang hafal alibimu sendiri.',{M:-1}],['Susun ulang dari nol bersama','Tiga hari, dua kopi, satu pertemanan. Kev menulis namamu di sel A1.',{K:2,R:2,M:-1}]]});
+E({c:2,k:'sedih',e:'🕯️',t:'Pak Slamet, pegawai senior yang selalu menyapamu duluan, wafat mendadak. Kursinya kosong, cangkir kopinya masih setengah.',o:[['Ikut mengurus pemakaman','Kamu mengangkat peti bersama enam orang yang selama ini hanya kamu sapa. Setelahnya, kantor terasa seperti keluarga.',{R:3,M:-2}],['Kumpulkan sumbangan untuk keluarganya','Terkumpul lebih banyak dari dugaanmu. Istri Pak Slamet membalas dengan sekaleng kue yang masih hangat.',{R:2,D:-1,I:1}],['Datang sebentar, lalu kembali bekerja','Kamu bekerja sambil menahan sesuatu. Sore hari kamu sadar itu bukan kopi yang membuat dadamu sesak.',{M:-2,K:1}]]});
+E({c:3,k:'tegang',who:'pandi',e:'🌧️',say:'"Gue kejebak banjir, bro. Sumpah. Lo saksi, ya."',t:'Pandi, si jago ngeles, terlambat tiga hari berturut-turut dan memintamu bersaksi bahwa dia terjebak banjir. Di kota sedang kemarau.',o:[['Jadi saksi, setia kawan',[[50,'Kasi percaya. Pandi mentraktirmu sate. Kamu tidur dengan perasaan aneh.',{R:2,I:-1}],[50,'Kasi membuka ramalan cuaca di depan kalian. Hening yang mahal.',{I:-1,K:-1,R:1}]]],['Tolak, sarankan dia jujur','Pandi mengeluh, lalu jujur: dia menemani ibunya berobat. Kasi mengangguk. Kamu tidak merasa menang.',{R:1,I:1}],['Jemput dia tepat waktu besok','Kamu menjemput jam 5.30. Dia membuka pintu pakai handuk. Kalian tiba jam 7.15. Rekor.',{R:1,K:1,M:-1}]]});
+E({c:3,k:'seru',e:'🏆',t:'Lomba antarseksi: tarik tambang, balap karung, cerdas cermat pajak. Hadiahnya satu kipas angin dan harga diri seksimu.',o:[['Ikut tarik tambang',[[50,'Seksimu menang. Telapak tanganmu mengelupas, tapi kamu bangga seperti baru lulus ujian dinas.',{R:2,M:1}],[50,'Talinya putus, semua jatuh. Lomba paling lucu tahun ini, dan seksimu tetap kalah.',{R:2,M:1}]]],['Ikut cerdas cermat','Kamu benar 9 dari 10. Yang salah soal ayam. Panitia curiga kamu bocorkan soalnya.',{K:1,R:1}],['Jadi supporter pembawa air','Kamu dilupakan, tapi semua orang minum air buatanmu. Itu bentuk keabadian.',{R:1,M:1}]]});
+E({c:4,k:'lucu',who:'elong',e:'📡',say:'"Sinyalnya di sini. Bukan di sana. Di sini. Jangan gerak."',t:'Elong berdiri di atap mencari sinyal untuk rapat daring dengan pusat. Matahari memantul dari kacamatanya dan menyilaukan satu orang di gedung seberang.',o:[['Ikut ke atap, bawa payung','Rapat berhasil dari atap. Pusat melihat langit di latar dan mengira kalian sedang liburan.',{K:1,R:1}],['Cari sinyal di mobil dinas','Sinyal ketemu di parkiran, tepat di bawah pohon mangga. Tiga mangga jatuh ke kap selama rapat.',{K:1,M:1}],['Minta rapat diundur','Disetujui. Pusat membalas: "Siap, kami juga lagi di atap."',{M:1}]]});
+E({c:4,k:'sedih',e:'🧸',t:'Di laci mejamu ada boneka kecil dan surat dari anak seorang WP yang telah tiada: "Terima kasih sudah bantu Ayah urus pajaknya waktu sakit."',o:[['Simpan boneka itu di mejamu','Boneka itu duduk di mejamu bertahun-tahun. Di hari buruk, kamu menatapnya dan ingat kenapa kamu di sini.',{M:2,I:1,R:1}],['Temui anaknya','Kamu duduk di teras mereka dua jam. Si anak menggambar kantormu: besar, hijau, dan ada ayam.',{R:3,M:-1}],['Menangis dulu di toilet','Sepuluh menit. Kamu cuci muka dan kembali melayani 40 orang.',{K:1}]]});
+E({c:5,k:'lucu',e:'🐐',t:'Seekor kambing masuk lobi saat apel pagi, memakan sebagian SPT yang belum dilaporkan, lalu duduk di kursi Kepala Kantor.',o:[['Usir pelan-pelan','Kambingnya menolak pergi. Kepala Kantor menyerah dan memakai kursi cadangan selama seminggu.',{R:2,M:1}],['Foto dan unggah ke grup','Fotonya jadi stiker kantor dengan teks "Wajib Pajak Tidak Patuh".',{R:2,K:-1}],['Cari tahu siapa pemiliknya','Pemiliknya WP lama yang belum lapor. Besoknya dia lapor, kambingnya ditinggal.',{K:2,I:1}]]});
+E({c:5,k:'tegang',e:'🌊',t:'Banjir bandang merendam kantor. Air setinggi lutut, arsip lima tahun mengapung seperti kapal kecil.',o:[['Selamatkan arsip dulu',[[60,'Rantai manusia menyelamatkan 70 persen arsip. Semua berbau lumpur seminggu penuh.',{K:2,R:2,M:-1}],[40,'Arsip selamat, sepatumu hilang sebelah. Kamu pulang pakai sandal jepit milik satpam.',{K:1,M:-1,R:1}]]],['Selamatkan komputer dan server','Server selamat. Arsip kertas jadi kenangan.',{K:1,M:-1}],['Evakuasi warga sekitar','Hari itu kamu tidak menyentuh satu pun berkas. Warga mengirim nasi bungkus berminggu-minggu sesudahnya.',{R:3,K:-1,M:1}]]});
+E({c:6,k:'haru',e:'🎁',t:'Hari ulang tahunmu. Mejamu penuh kado dari mantan anak buah, termasuk kaktus berbungkus koran: "Tahan banting seperti Bapak/Ibu".',o:[['Pasang semuanya di ruangan','Ruanganmu mirip toko oleh-oleh. Tamu dari pusat mengira kamu kolektor kaktus.',{R:3,M:2}],['Bagikan ke yang membutuhkan','Kamu merasa ringan. Seseorang menangis karena bungkus korannya sama dengan yang dulu kamu pakai.',{R:2,I:1}],['Telepon mereka satu per satu','Dua jam, dua belas orang. Satu di antaranya baru kamu tahu sudah punya anak empat.',{R:3,M:1,K:-1}]]});
+E({c:6,k:'seru',who:'toton',e:'🛫',say:'"Jangan bilang siapa-siapa. Gue naik bisnis. Pakai poin."',t:'Menuju rapat pusat, kamu satu pesawat dengan Toton. Dia terlalu semangat dan salah naik pesawat ke kota lain.',o:[['Ikut salah naik, apa boleh buat','Kalian mendarat di kota yang salah, tidur di bandara, dan tiba 14 jam telat. Rapat sudah lewat. Ceritanya abadi.',{R:3,K:-2,M:1}],['Telepon panitia, atur ulang','Rapat diundur ke malam hari. Kalian jadi bahan guyonan tahunan.',{K:1,R:1}],['Minta pramugari putar balik, bercanda','Pramugari tertawa terbahak lalu memberi kalian dua kopi gratis dan satu stiker.',{R:2,M:1}]]});
+E({c:7,k:'haru',who:'pio',e:'📓',say:'"Aku tulis semua. Bahkan hari kamu salah angka. Nih, jilid 14."',t:'Pio datang membawa jilid terakhir catatan hariannya. Isinya seluruh hari kalian, dari hari pengumuman penempatan.',o:[['Baca bersama sampai pagi','Kalian tertawa, lalu diam, lalu tertawa lagi. Halaman 112: "Hari ini teman sekantorku bawa ayam." Kamu ingat semuanya.',{R:3,M:3}],['Minta salinan untuk memoar','Pio setuju dengan syarat namanya ditulis lengkap, bukan inisial.',{R:2,D:1}],['Bilang belum siap membacanya','Pio menaruh buku itu di mejamu dan pamit. Seminggu kemudian kamu membukanya.',{M:1,R:1}]]});
+E({c:7,k:'sedih',e:'🪞',t:'Kamu berdiri di depan cermin ruang kerja untuk terakhir kali. Yang terlintas bukan promosi atau penghargaan, tapi kopi pagi, tawa, dan satu ayam.',o:[['Foto ruanganmu, bawa pulang kenangannya','Fotonya kamu tempel di kulkas. Cucumu bertanya: "Ini kantor Eyang? Kok ada ayam?"',{M:2,R:2}],['Tinggalkan surat untuk penerusmu','Kamu menulis tiga halaman, membuangnya, lalu menulis satu kalimat: "Tetap jujur. Bawa bekal."',{R:2,I:1}],['Matikan lampu dan pergi','Pintu menutup. Kamu menoleh juga.',{M:1}]]});
+
+/* ---------- EVENT KHUSUS KARAKTER ---------- */
+E({c:1,ch:'toton',k:'seru',e:'🏋️',who:'rio',say:'"Gue boti, Ganteng, bukan maling. Spotting doang, deh. Bisepnya bikin gue lupa bayar parkir."',t:'Gym dekat kos buka promo 99 ribu. Di sesi pertama, seorang pria bernama Mas Rio, yang dengan bangga menyebut dirinya "boti", memuji bisepmu keras-keras sampai seisi gym menoleh, lalu mengedip.',o:[['Terima, latihan bareng',"Mas Rio ternyata juara angkat beban tingkat kota. Dia mengajarimu deadlift yang benar dan menolak ditraktir. Kamu pulang berotot dan sedikit tercerahkan.",{M:1,R:2,K:1}],['Kabur ke ruang sauna','Sauna penuh bapak-bapak yang sedang rapat arisan. Kamu terjebak 40 menit. Kamu pulang kurus dua kilo dan trauma ringan.',{M:-1,R:1}],['Pamer angkatan, balas mengedip',[[50,'Seisi gym bertepuk tangan. Mas Rio memberimu sabuk lifting dan pesan: "Awas cedera, Sayang." Kamu pulang tersipu.',{R:2,M:1}],[50,'Kamu salah angkat. Punggungmu bunyi "krek", dua orang menggotongmu keluar. Mas Rio menjenguk membawa bubur.',{R:2,M:-2}]]]]});
+E({c:4,ch:'toton',k:'seru',e:'📣',t:'Rapat bubar ricuh: dua seksi berebut ruang rapat. Semua mata menatapmu, karena auramu masih "ketua kelas".',o:[['Gebrak meja: "Tenang semua!"',[[60,'Ruangan hening. Kamu resmi jadi koordinator tanpa surat tugas.',{K:2,R:1,M:-1}],[40,'Gebrakanmu mematahkan meja. Hening. Lalu tertawa. Kalian patungan beli meja baru.',{R:2,D:-1}]]],['Bikin jadwal giliran di papan tulis','Jadwalnya adil dan dihormati. Seseorang berbisik: "Ini baru ketua." Kamu terharu.',{K:2,R:1,I:1}],['Tantang push-up, yang kalah mengalah','Seksi lawan menyerah di push-up ke-12. Ruang rapat jadi milikmu. Kasi menyuruhmu jangan diulangi.',{R:1,K:1,I:-1}]]});
+E({c:6,ch:'toton',k:'seru',e:'🥇',t:'Pesta olahraga pegawai pusat. Kamu ikut lomba angkat beban melawan seorang atlet nasional yang kebetulan pegawai.',o:[['Ikut serius',[[40,'Menang tipis! Piala emas, pelukan Dirjen, dan foto viral "Pegawai Pajak Paling Kuat".',{R:2,K:2,M:2}],[60,'Kalah tipis, tapi sorakan terkeras tetap untukmu. Hadiah hiburan: piala berbentuk dumbel.',{R:2,M:1}]]],['Angkat sambil hitung SPT dengan suara keras','Penonton tertawa sampai menangis. Kamu gagal angkat, tapi jadi maskot lomba.',{R:3}],['Mundur, takut cedera','Kamu jadi juru foto. Fotomu bagus. Kamu tidak mengaku iri.',{M:1,K:-1}]]});
+E({c:1,ch:'kev',k:'lucu',e:'💃',t:'Kantor tegang karena target. Kamu, si pentolan, punya ide gila: "Senam pagi pakai musik koplo, wajib se-kantor!"',o:[['Jadi penari utama',[[60,'Seluruh kantor berjoget. WP ikut. Videonya ditonton 800 ribu orang, dan Kasi ikut di barisan belakang sambil pura-pura tidak ikut.',{R:3,M:2,K:1}],[40,'Speaker korslet, joget berubah jadi hening absurd. Semua tertawa. Tetap sukses.',{R:2,M:1}]]],['Usul pakai musik pop saja','Kamu dianggap "kurang asik" sampai besok. Besoknya kamu ikut joget juga.',{R:1}],['Minta izin Kasi dulu','Kasi bilang boleh asal tidak ada yang naik meja. Dua menit kemudian ada yang naik meja. Itu kamu.',{R:1,K:1,I:1}]]});
+E({c:3,ch:'kev',k:'seru',e:'🚐',t:'Jumat sore, kamu mengajak satu seksi "outing dadakan". Mobil dinas sudah terlanjur dipanaskan.',o:[['Berangkat, ini langka',[[50,'Ikan bakar di pinggir danau, karaoke di mobil dinas, pulang jam 11 malam. Kasi tahu, lalu ternyata ikut di mobil belakang.',{R:3,M:2,I:-1}],[50,'Mobil mogok. Tukang bakso lewat. Kalian makan di bahu jalan sambil menunggu derek. Legenda lahir.',{R:3,M:1}]]],['Batalkan, mobil dinas bukan untuk jalan-jalan','Kamu mengantar semua pulang. Tidak ada yang marah, tapi malamnya sepi.',{I:2,R:-1}],['Ganti makan siang bareng pakai uang sendiri','Kamu bawa karaoke portabel. Dalam sejam seisi warung ikut menyanyi.',{R:2,D:-1,I:1}]]});
+E({c:6,ch:'kev',k:'lucu',e:'🥁',t:'Rapat pusat membosankan. Kamu tidak tahan dan mulai mengetuk meja dengan irama dangdut.',o:[['Lanjut mengetuk',[[50,'Satu ruangan ikut. Moderator menyerah dan menyuruh istirahat. Rapat terpendek sepanjang sejarah.',{R:3,M:2}],[50,'Dirjen melihat. Hening. Lalu Dirjen sendiri mengetuk tiga kali. Rapat hancur dengan indah.',{R:3,M:2,K:-1}]]],['Ajak peserta sebelah ikut','Dia menolak, lalu ikut, lalu minta lagunya diganti. Kamu bangga.',{R:2,M:1}],['Tahan diri, hitung sampai sepuluh','Kamu menang melawan diri sendiri. Tidak ada yang tahu, tapi hari itu kamu berguna.',{K:1,M:-1}]]});
+E({c:1,ch:'pandi',k:'seru',e:'👜',t:'Seorang ibu menjerit: tasnya dijambret tepat di depan kantor. Kamu, tampan, polos, dan berani, langsung lari mengejar tanpa pikir.',o:[['Kejar dengan tangan kosong',[[60,'Kamu menjegal jambretnya pakai trolli berkas. Tas kembali. Ibu itu mencium pipimu dan menitipkan anak gadisnya. Kamu bingung kenapa.',{R:3,K:1}],[40,'Jambretnya ternyata atlet lari. Kamu tertinggal, tapi satpam menangkapnya. Kamu tetap dapat piagam.',{R:2,M:-1}]]],['Teriak minta tolong','Satu kantor keluar membawa sapu dan penggaris. Jambret kabur ketakutan.',{R:2,K:1}],['Telepon polisi dulu','Polisi tiba 40 menit kemudian. Ibunya sudah pulang. Kamu minta maaf pada angin.',{I:1,M:-1}]]});
+E({c:4,ch:'pandi',k:'lucu',e:'🎀',t:'Seorang WP cantik menitipkan kotak "oleh-oleh" sambil tersenyum manis. Kamu mengira itu kue.',o:[['Buka di depannya, "Wah, kue?"','Isinya amplop tebal. Kamu berkata polos, "Bu, ini bukan kue ya?" Dia pucat. Kasi memberimu tepuk tangan.',{I:3,R:1}],['Bawa ke meja, buka nanti','Isinya amplop. Kamu menatapnya lama, lalu menelepon Kasi dengan suara gemetar.',{I:2,M:-1}],['Tanya senior dulu','Senior menepuk jidat: "Kamu polos atau pura-pura?" Kamu sungguh bingung. Itu menyelamatkanmu.',{I:2,R:1}]]});
+E({c:6,ch:'pandi',k:'seru',e:'🎤',t:'Pesta pensiun Kakanwil. Ada tantangan: yang berani menyanyi di panggung dapat voucher. Kamu berani, tanpa tahu lagunya.',o:[['Naik dan menyanyi',[[50,'Kamu menyanyikan lagu anak-anak dengan percaya diri penuh. Seisi ruangan terharu. Voucher jadi milikmu.',{R:3,M:2}],[50,'Suaramu fals, tapi keberanianmu menular. Dirjen ikut koor.',{R:3,M:1,K:1}]]],['Dorong rekan ke panggung','Rekanmu menang voucher dan berutang budi seumur hidup.',{R:1}],['Turun, malu','Kamu tidak naik. Besok kamu menyesal.',{M:-1}]]});
+E({c:2,ch:'pio',k:'seru',e:'✈️',t:'Tiket promo ke Kuala Lumpur 400 ribu muncul. Cuti hanya disetujui kalau kerjaan beres, jadi kamu begadang tiga hari.',o:[['Selesaikan semua, berangkat',[[60,'Kamu mendarat di KL dengan kantung mata dan senyum. Nasi lemak jam 2 pagi: terbaik seumur hidup.',{M:3,K:1,D:-2}],[40,'Kamu tertidur di pesawat, terlewat transit, lalu naik bus ke bandara lain sambil tertawa gila.',{M:1,D:-2}]]],['Tunda, kerjaan lebih penting','Tiketnya hangus. Kamu kerja keras dan menatap langit-langit kantor, merindukan aroma bandara.',{K:2,M:-2}],['Tukar jadwal dengan rekan','Rekanmu minta ditraktir oleh-oleh. Kamu pulang membawa sebelas keripik dan satu magnet kulkas.',{R:2,D:-2,M:2}]]});
+E({c:4,ch:'pio',k:'tegang',e:'🕵️',t:'Jalan sendirian di Eropa, di keramaian stasiun, dompetmu hilang. Dicopet. Paspor untungnya ada di tas lain.',o:[['Kejar copetnya',[[40,'Kamu menendang tas copet dan dompetmu jatuh. Pedagang kaki lima bertepuk tangan.',{M:1,R:1}],[60,'Kamu tersasar sampai gang buntu. Seorang nenek menawarkan teh hangat. Dompet hilang, ceritamu bertambah.',{D:-3,M:-1,R:1}]]],['Lapor KBRI','Petugasnya ramah dan lelah. Dua hari kemudian kamu dapat dokumen sementara dan satu pelajaran.',{D:-2,I:1}],['Telepon Mama minta kiriman uang','Mama mengirim uang plus ceramah 40 menit. Kamu merasa 12 tahun lagi.',{D:-1,R:1,M:-1}]]});
+E({c:6,ch:'pio',k:'tegang',e:'🏃',t:'Dinas luar negeri untuk forum pajak internasional. Bandara macet total, presentasimu mulai 30 menit lagi, dan kamu masih di taksi.',o:[['Lari dengan koper menuju aula',[[50,'Kamu tiba dengan napas tersisa dan presentasi sempurna. Delegasi dari delapan negara bertepuk tangan berdiri.',{K:3,M:-1,R:1}],[50,'Kamu tiba, tapi kopermu terbuka: rendang berserakan di karpet. Delegasi minta resepnya.',{K:1,R:3}]]],['Presentasi dari taksi lewat video','Sinyal kuat, tapi sopir menyalakan dangdut. Kamu tampil dengan latar suara Rhoma Irama.',{K:1,R:2,M:1}],['Minta jadwal diundur',[[40,'Panitia setuju. Kamu aman, tapi namamu dicatat sebagai "yang minta diundur".',{K:-1,M:1}],[60,'Ditolak. Kamu lari juga.',{K:1,M:-1}]]]]});
+E({c:1,ch:'elong',k:'haru',e:'🫂',t:'Seorang WP lansia menangis di loket tanpa sebab jelas. Kamu merasakannya sebelum dia sempat bicara.',o:[['Duduk di sebelahnya, diam','Setelah 10 menit dia bercerita: suaminya baru wafat dan semua urusan pajak dulu dia yang pegang. Kamu membantunya sampai tuntas. Antrean menunggu tanpa protes.',{R:3,K:1,M:-1}],['Tawarkan teh hangat dan tisu','Dia memegang tanganmu lama. Itu satu-satunya hal yang dia butuhkan.',{R:2,M:1}],['Panggil Kasi agar ditangani','Kasi menenangkannya dengan ahli. Kamu belajar bahwa tidak semua harus kamu pikul.',{K:1,M:0}]]});
+E({c:3,ch:'elong',k:'haru',e:'☕',t:'Rekanmu bilang "aku baik-baik saja" sambil mengaduk kopi dengan tangan gemetar. Kamu langsung tahu dia berbohong.',o:[['Ajak makan siang tanpa bertanya',[[70,'Setelah suapan pertama dia bercerita: anaknya sakit. Kamu menemaninya ke rumah sakit sepulang kerja.',{R:3,M:-1}],[30,'Dia menolak. Tapi besoknya mengirim stiker terima kasih.',{R:1}]]],['Bilang "aku ada kalau kamu butuh"','Dia mengangguk dan matanya basah. Kamu tahu pesannya sampai.',{R:2,M:1}],['Pura-pura tidak tahu','Kamu pura-pura tidak peka. Seharian dadamu sesak karena itu.',{M:-2}]]});
+E({c:5,ch:'elong',k:'lucu',e:'😭',t:'Acara perpisahan kantor. Lagu dangdut mengalun dan kamu tidak bisa menahan air mata. Sedetik kemudian seluruh ruangan ikut menangis, termasuk Kasi galak.',o:[['Menangis terus, jangan ditahan','Seisi kantor berpelukan. Kasi galak berkata, "Ini debu." Tidak ada yang percaya.',{R:3,M:2}],['Pura-pura kelilipan','Tidak ada yang percaya. Ibu-ibu kantor memberimu tisu dan pelukan paket besar.',{R:2,M:1}],['Nyanyi bareng sambil menangis','Seluruh ruangan koor. Videonya disimpan satu kantor selama bertahun-tahun.',{R:3,M:2,K:-1}]]});
+
+/* ---------- TWIST ---------- */
+E({c:3,who:'bayu',e:'⚡',say:'"Dek. Seblak itu belum lunas."',t:'Mas Bayu muncul di kantormu. Dia sekarang Kepala Seksi. Dia membawa satu dokumen berstempel: berita acara untuk WP yang tidak pernah kamu temui. Dia minta tanda tanganmu.',o:[
+['Tanda tangan, kan senior',[[100,'Tinta kering. Perutmu juga. Satu tahun kemudian dokumen itu muncul lagi, di tangan orang lain.',{I:-3,R:1},'rawan']]],
+['Baca dulu 40 halamannya',[[100,'Halaman 31 tertulis nama perusahaan yang kamu kenal. Mas Bayu berkata ia harus rapat dan tidak pernah kembali ke kantormu.',{I:1,M:-1}]]],
+['Foto dokumennya, kirim ke Pak Hendra, tanya "ini normal?"',[[100,'Pak Hendra membacanya dua kali, wajahnya pucat. "Ini yang aku cari sejak 8 tahun." Mas Bayu diperiksa seminggu kemudian. Kamu jadi saksi.',{I:2,R:-1,M:-1},'peluit']]]],req:R=>has(R,'lobi'),tw:true});
+E({c:3,who:'darmo',e:'⚡',say:'"Bapak pesan: ayamnya sudah beranak empat puluh. Bapak bilang itu bukan hadiah. Itu utang yang diteruskan."',t:'Anak Mbah Darmo datang ke kantor membawa dua kandang, satu surat, dan satu kabar: Mbah sudah meninggal bulan lalu. Dia menitipkan sesuatu.',o:[
+['Terima tiga ekor saja, tidak lebih',[[100,'Tiga ekor itu bertelur tiap hari. Bu Marni memintanya satu. Kamu memberi dua.',{R:2,M:1},'ayam']]],
+['Lapor ke atasan dulu, baru terima',[[100,'Pak Wiryo mengangguk: "Ini boleh, asal tercatat." Kamu mencatat. Ayam-ayam itu tercatat sebagai aset negara. Kamu tidak tahu apakah itu lelucon.',{I:2,R:1},'ayamLegend']]],
+['Adopsi semuanya, buka peternakan kecil di belakang kos',[[100,'Bu Marni menendangmu keluar dari kamar. Tapi dia juga membantu membuat kandang. Dalam setahun, kamu punya merek telur sendiri: "Telur SPT".',{D:4,R:1,M:1},'ayamLegend,peternak']]]],req:R=>has(R,'ayam'),tw:true});
+E({c:4,who:'dimas',e:'⚡',say:'"Bro. Gue butuh lo. Gue butuh lo bilang kalau uang itu bersih."',t:'Dimas muncul di depan pintu kantormu jam 8 malam, tanpa jaket, tanpa jam tangan mahalnya. Dia menyebut satu angka yang kamu pernah lihat di salah satu laporanmu.',o:[
+['Tolong tutup pintu, kita bicara pelan-pelan',[[60,'Dimas menceritakan semuanya. Dia tidak bohong. Dia juga tidak benar. Kamu menemaninya ke kantor polisi.',{R:2,I:1,M:-2}],[40,'Dia bilang cukup. Dia pergi tanpa memberi alamat.',{M:-2}]]],
+['Bilang kamu tidak bisa bantu, dan antarkan dia keluar',[[100,'Kamu menutup pintu. Dimas menatap pintu. Kamu mendengar dia duduk di lantai. Kamu tidak membuka pintu.',{I:1,R:-2,M:-2}]]],
+['Ambil uangnya, bilang akan dikembalikan nanti',[[100,'Uang itu tidak bersih. Kamu tahu sebelum dia selesai bicara.',{D:5,I:-4},'kasus']]]],req:R=>has(R,'dimasBisnis'),tw:true});
+E({c:5,who:'laras',e:'⚡',say:'"Papaku Kakanwil yang baru. Dia tahu kita pacaran. Dia bilang kamu harus dipindah."',t:'Laras duduk di kafe dengan tangan melipat. Dia tidak tersenyum. Dia memegang gelas seperti sedang menahan sesuatu.',o:[
+['Terima pindah ke kantor lain, demi menghindari konflik kepentingan',[[100,'Kamu pindah. Dua tahun kemudian, Laras menikah dengan orang lain. Papanya mengirimimu surat terima kasih.',{K:0,R:-2,I:2,M:-2}]]],
+['Minta Laras bicara dengan papanya, tanpa kamu',[[60,'Laras berhasil. Papanya mengundangmu makan malam. Makanan enak, suasana mengerikan.',{R:2,M:-1}],[40,'Laras berhenti membalas pesanmu.',{R:-3,M:-2}]]],
+['Resign dari kantor demi hubungan',[[100,'Kamu memilih jalan lain. Dunia tidak runtuh. Tidak juga bagus.',{R:3,D:2,K:-3},'resign',{end:'resign'}]]]],req:R=>has(R,'pacar'),tw:true});
+E({c:6,who:'hendra',e:'⚡',say:'"Mereka sudah tahu kamu yang melapor. Saya tidak bisa menahan SK itu."',t:'SK mutasimu turun tanpa peringatan: kantor pelosok di ujung Papua. Alasan resmi: "kebutuhan organisasi". Alasan lain tak tertulis, tapi semua orang tahu.',o:[
+['Terima, berangkat, dan bikin catatan harian',[[100,'Di sana kamu menemukan beberapa data aneh yang tidak cocok dengan laporan pusat. Catatanmu jadi dasar pemeriksaan besar tiga tahun kemudian.',{K:1,I:2,M:-2},'pel,peluit']]],
+['Gugat ke pengadilan pajak',[[50,'Menang. SK dibatalkan. Kamu dikenal sebagai orang yang "ribut". Itu ada harganya.',{I:2,R:-2,K:1}],[50,'Kalah. Kamu berangkat dengan label orang yang melawan.',{I:1,M:-2},'pel']]],
+['Bocorkan ke media',[[100,'Beritanya viral sehari. Dua minggu kemudian ada berita lain yang lebih besar. Kamu ditinggalkan.',{I:0,M:-3,R:-2}]]]],req:R=>has(R,'peluit'),tw:true});
+E({c:7,who:'marni',e:'⚡',say:'"Nak. Saya sudah tua. Kos ini mau saya kasih ke kamu. Tapi kamu harus janji satu hal."',t:'Bu Marni meneleponmu dari kampung. Suaranya lebih kecil dari yang kamu ingat. Dia bertanya apakah kamu masih bawa ayam.',o:[
+['Terima kos-nya, dan janji',[[100,'Janjinya: jangan pernah menaikkan harga kos mahasiswa. Kamu menjawab ya. Kamu belum tahu sulitnya.',{D:6,R:3,M:2},'warisan']]],
+['Terima separuh, sisanya buat keluarganya',[[100,'Bu Marni tertawa. "Kamu memang pegawai pajak." Dia mengirimkan peta kos dengan catatan di tiap kamar.',{D:3,R:2}]]],
+['Tolak, bilang kamu tidak pantas',[[100,'Bu Marni menutup telepon. Dua hari kemudian dia mengirim sambal dalam botol. Itu pesan.',{R:1,M:1}]]]],req:R=>has(R,'marniBaik'),tw:true});
+E({c:7,who:'marni',e:'⚡',say:'"Nak, saya sekarang punya 12 kos. Kamu pernah bilang SPT saya dibantu. Kok belum pernah dibantu?"',t:'Bu Marni datang ke kantormu, sudah tidak memakai daster. Dia mengenakan blazer, membawa map, dan di map itu ada daftar 12 properti.',o:[
+['Bantu sesuai aturan, hitung semuanya',[[100,'Kamu menghitung semuanya. Hasilnya membuat Bu Marni diam 10 menit. Lalu dia membayar semuanya, lengkap dengan denda, dan memelukmu.',{I:2,K:1,R:1}]]],
+['Bantu "yang sewajarnya" saja',[[100,'Bu Marni mengangguk dan menaruh amplop kecil di mejamu sebelum pergi. Kamu menatap amplop itu sampai sore.',{I:-3,D:2},'kasus']]],
+['Rujuk ke rekan lain, tidak mau terlibat',[[100,'Bu Marni tidak marah. Tapi tiap kamu lewat jalan itu, dia tidak lagi menyapamu.',{R:-1,M:-1}]]]],req:R=>has(R,'marniSebal')&&!has(R,'marniBaik'),tw:true});
+E({c:6,who:'hendra',e:'🕶️',say:'"Saya punya akun anonim. @KasiGalakNgetweet. Kamu mau ambil alih? Saya mau istirahat."',t:'Pak Hendra, kini pensiun dini, mengundangmu minum kopi dan menyerahkan satu HP lama berisi satu akun media sosial dengan 800 ribu pengikut.',o:[
+['Terima akun itu',[[100,'Kamu mengelolanya diam-diam. Tiga bulan kemudian ada orang menyebut namamu di komentar: "Ini pasti si Dia." Kamu membalas dengan emoji ayam.',{R:2,I:-1,D:2},'viral']]],
+['Tolak, tapi bantu dia menulis memoar',[[100,'Memoarnya laku keras. Kamu muncul di halaman ucapan terima kasih, ukuran huruf kecil.',{R:2,D:1}]]],
+['Laporkan akun itu ke atasan',[[100,'Pak Wiryo membaca tweet-tweet lama. Dia tertawa tiga menit, lalu menyuruh kamu pura-pura tidak tahu.',{I:1,M:1}]]]],req:R=>has(R,'tahuHendra'),tw:true});
+const JALUR={c:2,who:'',e:'🗂️',say:'',t:'Dua hal terjadi di hari yang sama: seorang pengusaha minta ditemani menyusun laporannya sampai beres, dan seorang rekan menemukan angka janggal di arsip lama. Kasi hanya berkata, "Siapa mau ambil satu?"',o:[
+norm(['Temani pengusahanya sampai tuntas',[[100,'Pengusaha itu menelepon tiap ada masalah dan sesekali curhat soal istrinya. Telepon berdering lebih sering dari pintu.',{K:1,R:1},'AR']]]),
+norm(['Gali arsip dengan angka janggal',[[100,'Seminggu penuh bersama kalkulator dan kopi. Ada yang gentar saat kamu lewat. Ada yang diam-diam menyapa.',{I:1,K:1},'FUNG']]]),
+norm(['Ambil keduanya, lembur',[[50,'Kamu lembur sebulan. Pengusahanya mengirim martabak dan nomor teleponnya kini ada di layar kuncimu.',{K:1,M:-1,R:1},'AR'],[50,'Angka janggal itu menuntunmu ke tiga berkas lain. Mejamu jadi lautan map.',{K:1,M:-1,I:1},'FUNG']]])]};
+const ENDS=[
+{id:'pecat',e:'🚪',n:'Pensiun Dini (Tidak Hormat)',d:'Kamu keluar lewat pintu belakang bersama kardus berisi pot bunga dan dua pulpen. Sekarang kamu motivator dengan seminar berjudul "Jujur Itu Hancur (Kalau Tidak Jujur)". Pesertanya 14 orang, 11 keluarga.',rare:0,c:R=>R.fired||R.S.I<=1||R.f.filter(x=>x==='kasus').length>=2},
+{id:'resign',e:'💼',n:'Konsultan Pajak',d:'Kamu keluar, buka kantor sendiri, dan dibayar untuk menjawab "bisa tidak?" dengan "bisa, tapi...". Mantan kolega mengajak makan siang yang tidak pernah kamu bayar.',rare:0,c:R=>R.f.includes('resign')},
+{id:'dirjen',e:'👑',n:'Dirjen Pajak',d:'Dari KP2KP sampai kursi tertinggi. Di mejamu ada foto seekor ayam. Tidak ada yang berani bertanya. Pak Hendra mengirim kartu ucapan anonim.',rare:2,c:R=>R.lv>=6},
+{id:'direktur',e:'🏛️',n:'Direktur Bayangan',d:'Kamu memegang separuh kebijakan dan separuh grup WA. Kalau kamu bilang "nanti kita lihat", orang-orang mulai membersihkan meja.',rare:1,c:R=>R.lv===5},
+{id:'kanwil',e:'🏢',n:'Kakanwil Tukang Keliling',d:'Kamu mengunjungi 14 KPP dalam setahun dan dikenal selalu bawa tas besar. Isinya rendang dan satu surat tanda terima ayam.',rare:1,c:R=>R.lv===4},
+{id:'kpp_ok',e:'🌟',n:'Kepala KPP Disayang Anak Buah',d:'Kamu pemimpin yang jarang marah dan sering mentraktir. Kantormu punya tradisi rujak Jumat yang bertahan tiga kepala setelahmu.',rare:0,c:R=>R.lv===3&&R.S.I>=6},
+{id:'kpp_musuh',e:'😤',n:'Kepala KPP, Banyak Musuh',d:'Kamu sampai di puncak kantor lewat jalan yang menyenggol banyak orang. Kamu punya 14 grup WA yang mengutukmu dengan sopan.',rare:0,c:R=>R.lv===3},
+{id:'warisan',e:'🏘️',n:'Juragan Kos Bu Marni',d:'Kariermu biasa saja, tapi kamu mewarisi 12 kamar, 3 kulkas, dan satu janji untuk tidak menaikkan harga. Tiap Jumat kamu masak untuk anak-anak kos. Kamu mulai memanggil dirimu "Ibu" dan "Bapak".',rare:2,c:R=>R.f.includes('warisan')},
+{id:'peluit',e:'📣',n:'Peniup Peluit yang Dilupakan',d:'Kamu membuka satu kasus besar, tidak dapat penghargaan, dan dipindahkan ke tempat yang dingin. Dua puluh tahun kemudian ada dokumenter. Kamu muncul di menit ke-41, dua detik.',rare:2,c:R=>R.f.filter(x=>x==='peluit').length>=2&&R.S.I>=6},
+{id:'peternak',e:'🐔',n:'Peternak Telur SPT',d:'Mbah Darmo menang. Kamu pensiun jadi peternak 400 ekor ayam. Mereknya "Telur SPT". Slogannya: "Dilaporkan Tiap Pagi."',rare:2,c:R=>R.f.includes('peternak')},
+{id:'konten',e:'📱',n:'Kreator Pajak Paling Santai',d:'Kamu pensiun jadi konten kreator. Videomu tentang "Cara Hitung PPh dengan Santai" ditonton 4 juta orang. Pak Hendra berkomentar tiap hari tanpa nama.',rare:1,c:R=>R.f.filter(x=>x==='viral').length>=2},
+{id:'burnout',e:'🛖',n:'Pulang Kampung, Buka Warung',d:'Mentalmu bilang cukup. Kamu buka warung kopi di kampung. Pelangganmu sebagian mantan WP. Mereka bayar tunai tanpa bukti potong, dan kamu pura-pura tidak lihat.',rare:0,c:R=>R.S.M<=2||R.f.filter(x=>x==='burnout').length>=2},
+{id:'pelosok',e:'🏝️',n:'Legenda Pelosok',d:'Kariermu habis di tempat yang tidak ada di Google Maps. Warga membuat patung kecilmu dari batok kelapa. Dermaga baru diberi nama sesuai namamu, dengan satu huruf salah.',rare:1,c:R=>R.f.filter(x=>x==='pel').length>=3},
+{id:'sultan',e:'💰',n:'Sultan Halal',d:'Usaha sampinganmu laku dan semua orang tahu asal uangnya. Cilokmu legendaris. Pembayaran selalu pakai kuitansi lengkap, dan kamu bangga.',rare:1,c:R=>R.S.D>=12&&R.S.I>=7},
+{id:'gendut',e:'🧾',n:'Rekening Gendut, Diundang Klarifikasi',d:'Uangmu banyak, penjelasanmu sedikit. Kamu diundang menjelaskan asal-usulnya. Kamu membawa ayam. Itu tidak membantu.',rare:1,c:R=>R.S.D>=12},
+{id:'keluarga',e:'👨‍👩‍👧',n:'Pegawai Biasa, Keluarga Luar Biasa',d:'Kariermu biasa, rumahmu penuh tawa. Cucumu memanggilmu "Eyang Pajak" dan mengira pajak itu nama makanan.',rare:0,c:R=>R.S.R>=9},
+{id:'kasi',e:'🪑',n:'Kasi Abadi',d:'Kamu Kepala Seksi yang paling lama menjabat. Tidak ada yang berani menggantikan, karena kursinya sudah menyatu dengan punggungmu.',rare:0,c:R=>R.lv===2},
+{id:'staf',e:'☕',n:'Staf Senior Penjaga Pantry',d:'Jabatanmu tidak tinggi, tapi kamu tahu semua rahasia kantor: siapa menyembunyikan kopi, di mana kunci cadangan, dan kapan printer kumat.',rare:0,c:R=>R.lv<=1}];
+const BASE={toton:{R:1,M:1,K:-1},kev:{K:1,M:-1},pandi:{D:3,I:-1},pio:{I:1,R:-1},elong:{M:1,R:1,D:-1}};
+function newRun(cfg){
+ const R={name:cfg.name||'Kamu',ch:cfg.ch,S:{D:5,M:8,I:8,K:3,R:5},lv:0,f:[],log:[],ci:-1,evq:[],age:25,jt:[JABV[0][Math.floor(rnd()*5)]],of:null,stage:'start',cur:null,pendingPromo:null,fired:false,ended:null,count:0,later:[],burn:false};
+ const b=BASE[cfg.ch]||{};for(const k in b)R.S[k]=clamp(R.S[k]+b[k],0,k==='D'?60:10);return R}
+function jab(R){if(R.lv===1&&!R.f.includes('AR')&&!R.f.includes('FUNG'))return 'Pelaksana (Gol. III)';return R.jt[R.lv]||JAB[R.lv]}
+function apply(R,fx){
+ const d=[];const S=R.S;
+ for(const k of['M','I','K','R']){if(fx[k]){const o=S[k];S[k]=clamp(S[k]+fx[k],0,10);if(S[k]!==o)d.push([k,S[k]-o])}}
+ if(fx.D){const o=S.D;S.D=clamp(S.D+fx.D,-15,60);if(S.D!==o)d.push(['D',S.D-o])}
+ if(S.M<=0){S.M=3;R.f.push('burnout');d.push(['M',3]);R.burn=true}
+ return d}
+function wpick(out){let t=0;out.forEach(o=>t+=o.w);let r=rnd()*t;for(const o of out){if((r-=o.w)<0)return o}return out[out.length-1]}
+function buildQueue(R){
+ const ci=R.ci;const q=[];
+ if(ci===0)q.push(PLACE);
+ const ok=e=>e.c===ci&&(!e.req||e.req(R))&&e.who!==R.ch&&(!e.ch||e.ch===R.ch);
+ const own=EV.filter(e=>e.ch&&!e.tw&&ok(e));if(own.length)q.push(own[Math.floor(rnd()*own.length)]);
+ if(ci>=3){const tws=EV.filter(e=>e.tw&&ok(e)&&rnd()<e.p);if(tws.length)q.push(tws[Math.floor(rnd()*tws.length)])}
+ const pool=EV.filter(e=>!e.tw&&!e.ch&&ok(e));
+ while(q.length<4&&pool.length){q.push(pool.splice(Math.floor(rnd()*pool.length),1)[0])}
+ R.evq=q}
+function next(R){
+ for(let g=0;g<20;g++){
+ if(R.ended)return{t:'end',end:R.ended};
+ if(R.pendingPromo){const p=R.pendingPromo;R.pendingPromo=null;return p}
+ if(R.stage==='start'||R.stage==='chapter_done'){
+  R.ci++;if(R.ci>=CH.length)return finish(R);
+  buildQueue(R);R.stage='splash';
+  let mut='';if(R.ci>=2&&R.lv<5&&(R.ci%2===0||rnd()<.4)){const g=pk(Object.keys(OFF).filter(x=>x!==R.og));R.og=g;R.of=pk(OFF[g]);if(g==='pel')R.f.push('pel');mut='MUTASI! SK turun: kamu dipindah ke '+R.of.n+(R.of.n!==R.of.kpp?' (induk: '+R.of.kpp+')':'')+', '+R.of.kw+'. '+MUTF[g]}
+  return{t:'splash',ci:R.ci,ch:CH[R.ci],mut}}
+ if(R.stage==='splash'||R.stage==='event_done'||R.stage==='kabar'){
+  const di=R.later.findIndex(x=>x.at<=R.ci);
+  if(di>=0){const k=R.later.splice(di,1)[0];const d=apply(R,k.fx||{});R.stage='kabar';return{t:'kabar',who:k.who,r:k.r,d}}
+  if(R.evq.length===0){
+   R.stage='chapter_done';
+   const p=promo(R);if(R.S.K>=6)R.S.K--;if(p)return p;continue}
+  R.cur=R.evq.shift();R.stage='event';R.age=CH[R.ci].age+(R.count%3);R.count++;
+  return{t:'event',ev:R.cur,age:R.age}}
+ }
+ return finish(R)}
+function promo(R){
+ if(R.ci<2)return null;
+ const S=R.S;let up=false;
+ while(R.lv<MAXLV[R.ci]&&S.K>=NEED[R.lv+1]&&S.I>=(R.lv>=5?7:3)){R.lv++;R.jt[R.lv]=pk(JABV[R.lv]);up=true;if(R.lv===1)break}
+ if(!up)return null;
+ const msg=['','Naik golongan III. Mejamu sekarang punya satu laci tambahan dan tidak ada isinya.','Dilantik Kepala Seksi. Kamu sudah bisa bilang "nanti saya koordinasikan" dan tidak ada yang tertawa.','Eselon III. Ada ruang sendiri, ada jam kerja tidak jelas, ada ayam kantor yang tidak diizinkan masuk.','Eselon II. Pesawat jadi kendaraan harian dan koper jadi sahabat setia.','Kantor Pusat. Kamu menandatangani dokumen yang tidak sempat kamu baca, dan itu rasanya aneh.','Dirjen. Satu pegawai menahan napas, satu menahan tangis. Kamu tahu siapa yang mana.'][R.lv];
+ const p={t:'promo',lv:R.lv,title:jab(R),text:msg};
+ if(R.lv===1){R.evq.unshift(JALUR);R.stage='event_done'}
+ return p}
+function choose(R,i){
+ const ev=R.cur,o=ev.o[i];const out=wpick(o.out);
+ const d=apply(R,out.fx);
+ if(out.fl)out.fl.split(',').forEach(f=>R.f.push(f));
+ if(out.later)R.later.push({at:R.ci+out.later.n,who:out.later.who,r:out.later.r,fx:out.later.fx});
+ R.log.push({age:R.age,e:ev.e,l:o.l});
+ let text=out.r;
+ if(out.fl){const fs=out.fl.split(',');if(fs.includes('AR'))R.jt[1]=pk(['Account Representative','Account Representative','Penyuluh Pajak','Juru Sita Pajak Negara']);if(fs.includes('FUNG'))R.jt[1]=pk(['Fungsional Pemeriksa Pajak','Fungsional Pemeriksa Pajak','Penelaah Keberatan'])}
+ if(out.fl){const m=['lokJ','lokW','lokL','pel'].find(x=>out.fl.split(',').includes(x));if(m){R.of=pk(OFF[m]);R.og=m;text+=' 📍 Kantormu: '+R.of.n+(R.of.n!==R.of.kpp?' (induk: '+R.of.kpp+')':'')+', '+R.of.kw+'.'}}
+ if(R.burn){text+=' Kamu burnout. Dua minggu cuti dipaksa.';R.burn=false}
+ if(out.end==='resign'){R.ended=ENDS.find(e=>e.id==='resign')}
+ else if(R.S.I<=0){R.fired=true;R.ended=ENDS.find(e=>e.id==='pecat')}
+ else if(R.f.filter(x=>x==='kasus').length>=2&&R.ci>=5){R.ended=ENDS.find(e=>e.id==='pecat')}
+ R.stage='event_done';
+ const sum=d.reduce((a,x)=>a+(x[0]==='D'?x[1]/3:x[1]),0);
+ return{r:text,d,end:!!R.ended,mood:out.mood||(sum>=2?'h':sum<=-2?'s':sum<0?'z':'n')}}
+function finish(R){R.ended=R.ended||ENDS.find(e=>e.c(R))||ENDS[ENDS.length-1];return{t:'end',end:R.ended}}
+return{newRun,next,choose,jab,off,setRng,CH,ENDS,JAB,MAXLV,NEED}
+})();
+
+</script>
+<script>
+(function(){
+const L=Life;const $=s=>document.querySelector(s),M=$('#main');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const INK='#2b1d16';
+/* ---------- tokoh ---------- */
+const PL={
+toton:{n:'Toton',skin:'#c58d62',hair:'#1a1a1a',style:'crop',shirt:'#e85d75',acc:['stub'],bio:'Mantan ketua kelas, pencinta gym, setia kawan sampai tulang.',bg:'Dulu ketua kelas yang pernah memimpin demo menuntut kantin buka 24 jam, dan menang. Hobinya gym: angkat beban jam 4 pagi, push-up di tengah upacara, dan pernah mengangkat motor teman yang parkir sembarangan. Julukannya "Ketua Kelas Abadi", karena sampai lulus tidak ada yang berani menggantikan.'},
+kev:{n:'Kev',skin:'#efc7a0',hair:'#171210',style:'messy',shirt:'#3f7cac',acc:['glasses'],bio:'Pentolan kelas, biang keseruan, tak tahan sepi.',bg:'Pentolan kelas yang tak pernah membiarkan acara jadi membosankan. Dia pernah menyulap studi tur menjadi konser dadakan di dalam bus, dan rapat OSIS menjadi lomba karaoke. Dikenal sebagai orang yang berhasil mengajak satpam sekolah berjoget.'},
+pandi:{n:'Pandi',skin:'#cf9a6c',hair:'#1e1612',style:'side',shirt:'#2a9d5c',acc:['grin'],bio:'Polos, tampan, dan berani tanpa tahu kenapa.',bg:'Polos, tampan, dan berani tanpa pernah menghitung risikonya. Dia pernah menolong ibu-ibu dijambret dengan tangan kosong, lalu bertanya, "Tadi itu bahaya ya?" Penggemarnya banyak, tapi dia mengira mereka cuma mau tanya soal PR.'},
+pio:{n:'Pio',skin:'#efc7a0',hair:'#3a2a20',style:'hijab',hcol:'#e76f9a',shirt:'#e76f9a',acc:[],bio:'Pekerja keras, hobi keluar negeri.',bg:'Hobi keluar negeri dan bekerja keras untuk itu. Paspornya penuh cap, tabungannya habis untuk tiket promo, dan dia punya tiga kerja sampingan supaya bisa berangkat lagi. Pernah terdampar di bandara dua hari demi diskon 40 persen, lalu menyebutnya "investasi".'},
+elong:{n:'Elong',skin:'#d4a07a',hair:'#3b2a1c',style:'side',shirt:'#8a5cc2',acc:['glasses'],bio:'Tenang, perasa luar biasa. Panik hanya soal sinyal.',bg:'Pria dengan perasaan luar biasa: bisa menangis di iklan sabun, lagu dangdut, dan acara kuis. Dia tahu kamu berbohong dari cara kamu mengaduk kopi. Teman-temannya curhat sampai antre di depan kosnya, dan dia tidak pernah menolak satu pun.'}};
+const NP={
+marni:{skin:'#e3b184',hair:'#c9c4bb',style:'bun',shirt:'#e76f9a',acc:['glasses'],n:'Bu Marni'},
+hendra:{skin:'#c58d62',hair:'#222',style:'side',shirt:'#9db08c',acc:['mustache','lanyard'],n:'Pak Hendra'},
+dimas:{skin:'#d9a073',hair:'#1b1410',style:'messy',shirt:'#35a7ff',acc:['grin'],n:'Dimas'},
+darmo:{skin:'#b57d52',hair:'#e8e4dc',style:'peci',shirt:'#f0ece0',acc:['beard'],n:'Mbah Darmo'},
+bayu:{skin:'#e3b183',hair:'#141414',style:'slick',shirt:'#303a4a',acc:['tie','shades'],n:'Mas Bayu'},
+laras:{skin:'#f1c8a0',hair:'#2b1b14',style:'long',shirt:'#f4a261',acc:[],n:'Laras'},
+anto:{skin:'#d4a07a',hair:'#222',style:'crop',shirt:'#8d99ae',acc:['glasses'],n:'Anto'},
+andi:{skin:'#f3d8b6',hair:'#222',style:'slick',shirt:'#111',acc:['tie','ring'],n:'Koh Andi'},
+wiryo:{skin:'#cfa07a',hair:'#bbb',style:'bald',shirt:'#f4f4f4',acc:['glasses','tie'],n:'Pak Wiryo'}};
+NP.rio={skin:'#d9a073',hair:'#1b1410',style:'slick',shirt:'#ff7ac2',acc:['shades'],n:'Mas Rio'};
+NP.bu_marni=NP.marni;
+function face(sp,mood){
+ mood=mood||'n';const sk=sp.skin,hc=sp.hair,A=sp.acc||[];let b='',f='',h='',hb='',a='';
+ const st=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+ b=`<path d="M8 112Q10 80 50 76Q90 80 92 112Z" fill="${sp.shirt}" ${st}/><path d="M40 78Q50 90 60 78" fill="none" ${st}/>`;
+ const neck=`<path d="M41 66L41 80Q50 88 59 80L59 66Z" fill="${sk}" ${st}/>`;
+ const ears=`<circle cx="27.5" cy="52" r="5.5" fill="${sk}" ${st}/><circle cx="72.5" cy="52" r="5.5" fill="${sk}" ${st}/>`;
+ const head=`<path d="M28 48Q27 24 50 24Q73 24 72 48Q73 70 50 76Q27 70 28 48Z" fill="${sk}" ${st}/>`;
+ const S=sp.style;
+ if(S==='bob'){hb=`<path d="M24 56Q18 24 50 21Q82 24 76 56L76 70Q70 66 70 50L30 50Q30 66 24 70Z" fill="${hc}" ${st}/>`;h=`<path d="M28 44Q36 30 52 30Q68 32 72 44Q60 36 50 38Q38 38 28 44Z" fill="${hc}" ${st}/>`}
+ else if(S==='messy'){h=`<path d="M27 46L26 30L35 34L38 20L46 28L52 17L58 28L67 20L68 33L75 30L73 46Q66 34 50 34Q34 34 27 46Z" fill="${hc}" ${st}/>`}
+ else if(S==='crop'){h=`<path d="M27 46Q25 22 50 22Q75 22 73 46Q68 34 50 34Q32 34 27 46Z" fill="${hc}" ${st}/>`}
+ else if(S==='side'){h=`<path d="M27 46Q24 21 52 22Q78 24 73 46Q70 36 60 34Q42 32 33 38Q29 42 27 46Z" fill="${hc}" ${st}/><path d="M36 30Q50 26 64 31" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>`}
+ else if(S==='slick'){h=`<path d="M27 46Q24 20 50 21Q76 20 73 46Q68 34 50 32Q32 34 27 46Z" fill="${hc}" ${st}/><path d="M34 29Q50 22 66 29" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4"/>`}
+ else if(S==='long'){hb=`<path d="M24 54Q16 20 50 20Q84 20 76 54L80 98L66 98L66 60L34 60L34 98L20 98Z" fill="${hc}" ${st}/>`;h=`<path d="M28 46Q34 28 54 28Q68 30 72 46Q60 36 48 38Q38 40 28 46Z" fill="${hc}" ${st}/>`}
+ else if(S==='bun'){hb=`<circle cx="50" cy="15" r="9" fill="${hc}" ${st}/>`;h=`<path d="M27 46Q25 22 50 22Q75 22 73 46Q64 32 50 33Q36 32 27 46Z" fill="${hc}" ${st}/>`}
+ else if(S==='bald'){h=`<path d="M27 50Q26 40 29 36L32 44Q30 50 27 50ZM73 50Q74 40 71 36L68 44Q70 50 73 50Z" fill="${hc}" ${st}/>`}
+ else if(S==='peci'){h=`<path d="M30 34Q32 18 50 18Q68 18 70 34L70 36L30 36Z" fill="#1d1d1d" ${st}/><rect x="29" y="33" width="42" height="5" rx="2" fill="#2f2f2f" ${st}/>`}
+ else if(S==='udeng'){h=`<path d="M27 42Q26 22 50 21Q74 22 73 42L66 40Q50 30 34 40Z" fill="#fff0c9" ${st}/><path d="M30 38L70 38" stroke="#c0392b" stroke-width="3"/><path d="M64 34L78 22L74 38Z" fill="#fff0c9" ${st}/>`}
+ else if(S==='hijab'){hb=`<path d="M20 60Q14 20 50 18Q86 20 80 60L82 104L18 104Z" fill="${sp.hcol}" ${st}/>`;h=`<path d="M27 48Q27 31 50 31Q73 31 73 48Q64 36 50 37Q36 37 27 48Z" fill="${sp.hcol}" ${st}/>`}
+ const brow=(m)=>{
+  if(m==='s')return `<path d="M33 42L44 38M67 42L56 38" fill="none" ${st}/>`;
+  if(m==='a')return `<path d="M33 37L45 42M67 37L55 42" fill="none" ${st}/>`;
+  if(m==='x')return `<path d="M34 35Q40 31 45 35M55 35Q60 31 66 35" fill="none" ${st}/>`;
+  if(m==='h')return `<path d="M34 40Q40 36 45 40M55 40Q60 36 66 40" fill="none" ${st}/>`;
+  return `<path d="M34 40L45 39M55 39L66 40" fill="none" ${st}/>`};
+ let eyes,mouth;
+ if(mood==='h'){eyes=`<path d="M35 52Q40 46 45 52M55 52Q60 46 65 52" fill="none" ${st}/>`;mouth=`<path d="M40 63Q50 78 60 63Z" fill="#7a2630" ${st}/><path d="M45 69Q50 73 55 69" fill="#ff8aa0"/>`}
+ else if(mood==='s'){eyes=`<circle cx="40" cy="51" r="2.8" fill="${INK}"/><circle cx="60" cy="51" r="2.8" fill="${INK}"/><path d="M62 56Q64 62 61 63Q58 62 62 56Z" fill="#4fc3f7" stroke="${INK}" stroke-width="1.2"/>`;mouth=`<path d="M42 70Q50 62 58 70" fill="none" ${st}/>`}
+ else if(mood==='x'){eyes=`<circle cx="40" cy="50" r="5.2" fill="#fff" ${st}/><circle cx="60" cy="50" r="5.2" fill="#fff" ${st}/><circle cx="40" cy="50" r="1.6" fill="${INK}"/><circle cx="60" cy="50" r="1.6" fill="${INK}"/>`;mouth=`<ellipse cx="50" cy="67" rx="4.5" ry="6.5" fill="#7a2630" ${st}/>`}
+ else if(mood==='a'){eyes=`<circle cx="40" cy="51" r="2.6" fill="${INK}"/><circle cx="60" cy="51" r="2.6" fill="${INK}"/>`;mouth=`<path d="M41 68L45 65L50 68L55 65L59 68" fill="none" ${st}/>`}
+ else if(mood==='z'){eyes=`<path d="M35 51H45M55 51H65" fill="none" ${st}/><path d="M36 56Q40 59 44 56M56 56Q60 59 64 56" fill="none" stroke="#8a6a8a" stroke-width="1.8"/>`;mouth=`<path d="M43 67Q47 64 50 67Q54 70 57 66" fill="none" ${st}/>`}
+ else{eyes=`<circle cx="40" cy="51" r="2.8" fill="${INK}"/><circle cx="60" cy="51" r="2.8" fill="${INK}"/>`;mouth=`<path d="M43 65Q50 69 57 65" fill="none" ${st}/>`}
+ if(A.includes('grin')&&mood==='n')mouth=`<path d="M40 63Q50 74 60 63Z" fill="#fff" ${st}/>`;
+ f=`<g>${brow(mood)}${eyes}${mouth}</g>`;
+ const cheek=`<circle cx="33" cy="60" r="3.2" fill="#ff8aa0" opacity=".45"/><circle cx="67" cy="60" r="3.2" fill="#ff8aa0" opacity=".45"/>`;
+ if(A.includes('glasses'))a+=`<g fill="rgba(255,255,255,.35)" ${st}><circle cx="40" cy="51" r="7.5"/><circle cx="60" cy="51" r="7.5"/><path d="M47.5 51H52.5"/></g>`;
+ if(A.includes('shades'))a+=`<g fill="#111" ${st}><rect x="30" y="45" width="18" height="10" rx="4"/><rect x="52" y="45" width="18" height="10" rx="4"/><path d="M48 49H52"/></g>`;
+ if(A.includes('mustache'))a+=`<path d="M38 62Q44 57 50 62Q56 57 62 62Q56 66 50 63Q44 66 38 62Z" fill="#1b1b1b" ${st}/>`;
+ if(A.includes('beard'))a+=`<path d="M30 60Q32 78 50 80Q68 78 70 60Q62 70 50 68Q38 70 30 60Z" fill="#f5f2ea" ${st}/>`;
+ if(A.includes('stub'))a+=`<path d="M31 62Q34 74 50 75Q66 74 69 62Q60 68 50 67Q40 68 31 62Z" fill="#1a1a1a" opacity=".55"/>`;
+ if(A.includes('tie'))a+=`<path d="M46 80L54 80L56 100L50 106L44 100Z" fill="#c0392b" ${st}/>`;
+ if(A.includes('lanyard'))a+=`<path d="M38 79L48 108M62 79L52 108" stroke="#35a7ff" stroke-width="4" fill="none"/><rect x="43" y="100" width="14" height="10" rx="2" fill="#fff" ${st}/>`;
+ if(A.includes('bags'))a+=`<ellipse cx="40" cy="58" rx="5" ry="2" fill="#6b4a7a" opacity=".5"/><ellipse cx="60" cy="58" rx="5" ry="2" fill="#6b4a7a" opacity=".5"/>`;
+ if(A.includes('pen'))a+=`<path d="M70 28L80 12" stroke="#2b6cb0" stroke-width="3.5" stroke-linecap="round"/>`;
+ if(A.includes('ring'))a+=`<circle cx="86" cy="104" r="4" fill="#ffd23f" ${st}/>`;
+ return `<svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg">${hb}${b}${neck}${ears}${head}${cheek}${f}${a}${h}</svg>`}
+const who=(id,mood,cls)=>{const sp=PL[id]||NP[id];return `<div class="pt ${cls||''}">${face(sp,mood)}</div>`};
+/* ---------- audio/efek ---------- */
+let AC=null,muted=false;
+function tone(f,d,ty,v,dl){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+(dl||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const good=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.14,'triangle',.1,i*.07));
+const bad=()=>[330,240,170].forEach((f,i)=>tone(f,.18,'sawtooth',.07,i*.09));
+const tap=()=>tone(700,.05,'square',.05);
+const hit=()=>{tone(90,.4,'sawtooth',.2);tone(60,.5,'square',.15,.05)};
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function confetti(n){for(let i=0;i<(n||70);i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=['#ff4d4d','#ffd23f','#35a7ff','#2fb344','#b86bff'][i%5];document.body.appendChild(d);try{d.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+40}px) rotate(${Math.random()*720}deg)`}],{duration:1600+Math.random()*1800,delay:Math.random()*400,fill:'forwards'})}catch(e){}setTimeout(()=>d.remove(),4500)}}
+function shake(){const a=$('#app');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');setTimeout(()=>a.classList.remove('shake'),520)}
+async function twistFx(){const f=$('#fx');f.classList.add('on');hit();vib([120,60,120,60,200]);await sleep(1500);f.classList.remove('on')}
+let typeTimer=null;
+function typeInto(el,text){clearInterval(typeTimer);let i=0;el.textContent='';typeTimer=setInterval(()=>{i+=2;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typeTimer);el.dataset.done=1}},16)}
+function finishType(){if(typeTimer){clearInterval(typeTimer)}document.querySelectorAll('[data-full]').forEach(e=>{e.textContent=e.dataset.full})}
+/* ---------- tema ---------- */
+const THEME=[['#ffd23f','#ff7a59'],['#7ad7f0','#a8e063'],['#ff9a9e','#fecfef'],['#a1c4fd','#c2e9fb'],['#f6d365','#fda085'],['#434343','#7b7b9a'],['#f7971e','#ffd200'],['#8e9eab','#eef2f3']];
+const KD={lucu:'😂 LUCU',sedih:'😢 SEDIH',seru:'🔥 SERU',tegang:'😱 TEGANG',haru:'🥹 HARU'};
+const ICO=['📢','🏢','💞','📈','🎭','⛈️','🏔️','🌇'];
+/* ---------- state ---------- */
+let save={name:'',ch:'toton',ends:[]};
+try{const o=JSON.parse(localStorage.getItem('hp2')||'null');if(o)Object.assign(save,o)}catch(e){}
+if(!PL[save.ch])save.ch='toton';
+const store=()=>{try{localStorage.setItem('hp2',JSON.stringify(save))}catch(e){}};
+let R=null,step=null,busy=false;
+const LB={D:'💰',M:'🧠',I:'🛡️',K:'⭐',R:'❤️'},LN={D:'Duit',M:'Mental',I:'Integritas',K:'Kinerja',R:'Relasi'},LC={D:'#f4b400',M:'#35a7ff',I:'#2fb344',K:'#ff7a59',R:'#ff4d8f'};
+function theme(ci){const t=THEME[Math.max(0,Math.min(7,ci))];document.documentElement.style.setProperty('--bg1',t[0]);document.documentElement.style.setProperty('--bg2',t[1])}
+function hud(d){
+ const S=R.S;
+ $('#stats').innerHTML=['D','M','I','K','R'].map(k=>`<span class="mt" id="s${k}" style="--c:${LC[k]}">${LB[k]}${k==='D'?`<b>${S.D}jt</b>`:`<i><u style="width:${S[k]*10}%"></u></i>`}</span>`).join('');
+ (d||[]).forEach(([k,v])=>{const e=$('#s'+k);if(e)e.classList.add(v>0?'up':'dn')});
+ $('#jab').innerHTML=esc(L.jab(R)+' · '+R.name+' · umur '+R.age)+(L.off(R)?'<br><small style="font-weight:700">📍 '+esc(L.off(R))+'</small>':'');
+ $('#road').innerHTML=Array.from({length:8},(_,i)=>`${i?`<span class="${i<=R.ci?'on':''}"></span>`:''}<b class="${i===R.ci?'on':''}"></b>`).join('')}
+/* ---------- layar ---------- */
+function title(){
+ $('#top').style.display='none';R=null;theme(0);
+ const ids=Object.keys(PL);
+ M.innerHTML=`<div class="panel"><div class="h1">HIDUP<br>PENEMPATAN</div><div class="q">Pilihanmu menentukan ending. Percayalah, kadang pilihan yang benar malah salah.</div>
+ <div class="cast">${ids.map((id,i)=>`<div data-act="ch" data-v="${id}" class="pt ${save.ch===id?'on':''}" style="--d:${i*.3}s;animation-delay:${i*.3}s">${face(PL[id],save.ch===id?'h':'n')}</div>`).join('')}</div>
+ <div class="bio"><b>${PL[save.ch].n}</b>: ${esc(PL[save.ch].bio)}</div><div class="cap" style="text-align:left;font-size:13.5px">${esc(PL[save.ch].bg||'')}</div>
+ <input id="nm" maxlength="12" value="${esc(save.name)}" placeholder="Ganti nama (opsional)">
+ <button class="go" data-act="start">MULAI HIDUP!</button><button class="go y" data-act="ends">KOLEKSI ENDING ${save.ends.length}/${L.ENDS.length}</button></div>`}
+function newGame(){
+ const nm=($('#nm')&&$('#nm').value.trim())||PL[save.ch].n;save.name=$('#nm')?$('#nm').value.trim():'';store();
+ R=L.newRun({name:nm,ch:save.ch});$('#top').style.display='block';hud();go()}
+async function go(){
+ step=L.next(R);
+ if(step.t==='splash')splash();else if(step.t==='event')await event();else if(step.t==='promo')promo();else if(step.t==='kabar')kabar();else ending()}
+function splash(){
+ const c=step.ch;R.age=c.age;theme(step.ci);hud();
+ M.innerHTML=`<div class="panel" style="text-align:center"><span class="tag">BAB ${step.ci+1} DARI 8</span><div style="font-size:80px;animation:wob 2s infinite">${ICO[step.ci]}</div><div class="h1" style="font-size:36px">${esc(c.n.toUpperCase())}</div><div class="cap" style="display:inline-block">UMUR ${c.age} TAHUN</div><div class="cap" style="text-align:left">${esc(c.s||'')}</div>${step.mut?`<div class="cap" style="text-align:left;background:#ffb3a7">📦 ${esc(step.mut)}</div>`:''}<div class="q">${esc(c.q)}</div><button class="go" data-act="next">LANJUT</button></div>`}
+async function event(){
+ const ev=step.ev;R.age=step.age;hud();
+ if(ev.tw){await twistFx();shake()}
+ const L2=['A','B','C'],cl=['#ff4d4d','#35a7ff','#2fb344'];
+ const npc=ev.who?who(ev.who,ev.tw?'x':'n'):'';
+ M.innerHTML=`<div class="panel"><span class="back">${ev.e}</span><span class="tag">${ev.tw?'⚡ TWIST ':''}UMUR ${step.age}</span>
+ ${ev.say?`<div class="scene">${npc}<div class="bub"><small>${esc((NP[ev.who]||PL[ev.who]||{n:''}).n)}</small><span id="say" data-full="${esc(ev.say)}"></span></div></div>`:''}
+ <div class="cap" id="cap" data-full="${esc(ev.t)}"></div>
+ <div class="scene" style="margin:0;justify-content:flex-start">${who(R.ch,'n','sm')}<span style="font-weight:800;opacity:.7;margin-bottom:8px">Kamu mau apa?</span></div>
+ ${ev.o.map((o,i)=>`<button class="opt" data-act="pick" data-i="${i}" style="--c:${cl[i%3]};--r:${[-.8,.6,-.4][i%3]}deg;--d:${.15+i*.1}s"><b>${L2[i]}</b>${esc(o.l)}</button>`).join('')}</div>`;
+ const s=$('#say');if(s)typeInto(s,s.dataset.full);
+ const cp=$('#cap');setTimeout(()=>{cp.textContent=cp.dataset.full},0);cp.textContent=cp.dataset.full}
+const STG={p:[['MANTAP!','#1c9c3a'],['ASIK!','#e69500'],['LUMAYAN','#2a9d8f'],['BOLEH JUGA','#1c9c3a']],n:[['AMBYAR!','#d22'],['WADUH','#d22'],['ZONK','#b8321f'],['HADEH','#c0392b']],z:[['HMM...','#555'],['OKE...','#555'],['YA SUDAH','#555']]};
+function pickS(k){const a=STG[k];return a[Math.floor(Math.random()*a.length)]}
+function pick(i){
+ const r=L.choose(R,i);const pos=r.d.some(x=>x[1]>0&&x[0]!=='D'),neg=r.d.some(x=>x[1]<0&&x[0]!=='D');
+ const k=r.mood==='h'?'p':r.mood==='s'?'n':(pos&&!neg)?'p':(neg&&!pos)?'n':'z';
+ const st=pickS(k);(k==='n'?bad:good)();if(k==='n'){shake();vib(60)}hud(r.d);
+ const mood=k==='p'?'h':k==='n'?(r.mood==='s'?'s':'x'):'z';
+ M.innerHTML=`<div class="panel"><span class="back">${step.ev.e}</span><div style="text-align:center"><span class="stamp" style="--c:${st[1]}">${st[0]}</span></div>
+ <div class="scene" style="justify-content:center;margin-top:4px">${who(R.ch,mood,'big')}</div>
+ <div class="cap">${esc(r.r)}</div><div class="chips">${r.d.map(([k2,v],j)=>`<span class="${v>0?'p':'n'}" style="animation-delay:${j*.08}s">${LB[k2]} ${LN[k2]} ${v>0?'+':''}${v}</span>`).join('')}</div>
+ <button class="go" data-act="next">${r.end?'LIHAT ENDING':'LANJUT'}</button></div>`}
+function kabar(){
+ const d=step.d;hud(d);good();
+ M.innerHTML=`<div class="panel"><span class="tag">KABAR DATANG...</span>${step.who?`<div class="scene">${who(step.who,'n')}<div class="bub">${esc(step.r)}</div></div>`:`<div class="cap">${esc(step.r)}</div>`}
+ <div class="chips">${d.map(([k2,v])=>`<span class="${v>0?'p':'n'}">${LB[k2]} ${LN[k2]} ${v>0?'+':''}${v}</span>`).join('')}</div><button class="go" data-act="next">LANJUT</button></div>`}
+function promo(){
+ good();confetti();hud();vib([60,40,60]);
+ M.innerHTML=`<div class="panel" style="text-align:center"><div class="rays"></div><span class="tag" style="position:relative">PROMOSI!</span><div class="scene" style="justify-content:center;position:relative">${who(R.ch,'h','big')}</div><div class="h1" style="font-size:34px;position:relative">${esc(step.title.toUpperCase())}</div><div class="cap" style="position:relative;text-align:left">${esc(step.text)}</div><button class="go y" style="position:relative" data-act="next">LANJUT</button></div>`}
+function ending(){
+ const e=step.end;const fresh=!save.ends.includes(e.id);if(fresh){save.ends.push(e.id);store()}
+ theme(7);hud();confetti(100);good();vib([100,50,100]);
+ const bad2=['pecat','burnout','gendut','kpp_musuh'].includes(e.id);const S=R.S;
+ M.innerHTML=`<div class="panel" style="text-align:center"><span class="tag">ENDING ${save.ends.length}/${L.ENDS.length}</span> ${e.rare>=1?`<span class="rare">${e.rare>=2?'SANGAT LANGKA':'LANGKA'}</span>`:''}${fresh?'':' <span class="tag" style="background:#555">SUDAH PERNAH</span>'}
+ <div class="scene" style="justify-content:center">${who(R.ch,bad2?'s':'h','big')}</div><div style="font-size:50px">${e.e}</div><div class="h1" style="font-size:30px">${esc(e.n.toUpperCase())}</div>
+ <div class="cap" style="text-align:left">${esc(e.d)}</div>
+ <div class="grid2" style="text-align:left"><div>${L.jab(R)}</div><div>Umur ${R.age}</div><div>⭐ Kinerja ${S.K}</div><div>🛡️ Integritas ${S.I}</div><div>🧠 Mental ${S.M}</div><div>❤️ Relasi ${S.R}</div><div>💰 Duit ${S.D} jt</div><div>🏅 ${save.ends.length}/${L.ENDS.length} ending</div></div>
+ <div class="q" style="margin:4px 0">Jejak pilihanmu</div><div class="tl" style="text-align:left">${R.log.map(x=>`<div>${x.e} umur ${x.age}: ${esc(x.l)}</div>`).join('')}</div>
+ <button class="go" data-act="again">MAIN LAGI, PILIH BEDA</button><button class="go b" data-act="share">SALIN HASIL</button><button class="go y" data-act="ends">KOLEKSI ENDING</button></div>`}
+function ends(){
+ M.innerHTML=`<div class="panel"><span class="tag">KOLEKSI ENDING</span><div class="q">${save.ends.length} dari ${L.ENDS.length} ditemukan</div>${L.ENDS.map(e=>save.ends.includes(e.id)?`<div class="ec">${e.e} <b>${esc(e.n)}</b><br>${esc(e.d)}</div>`:`<div class="ec no">❔ <b>??? ${e.rare>=2?'(sangat langka)':e.rare>=1?'(langka)':''}</b></div>`).join('')}<button class="go" data-act="title">KEMBALI</button></div>`}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;tap();const a=el.dataset.act;
+ try{
+ if(a==='ch'){save.name=$('#nm')?$('#nm').value.trim():save.name;save.ch=el.dataset.v;store();title()}
+ else if(a==='start')newGame();
+ else if(a==='next'){if(busy)return;busy=true;try{await go()}finally{busy=false}}
+ else if(a==='pick')pick(+el.dataset.i);
+ else if(a==='again'||a==='title')title();
+ else if(a==='ends')ends();
+ else if(a==='share'){const t=`Hidup Penempatan: ${R.name} berakhir sebagai "${step.end.n}" (${L.jab(R)}). Ending ${save.ends.length}/${L.ENDS.length}. Coba kamu dapat ending apa?`;try{navigator.clipboard.writeText(t);el.textContent='TERSALIN!'}catch(x){el.textContent='GAGAL SALIN'}}
+ }catch(err){console.error(err)}});
+window.__L={get R(){return R}};
+title();
+})();
+</script></body></html>
